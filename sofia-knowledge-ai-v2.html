@@ -134,10 +134,10 @@
   .article-source-list{margin:9px 0 0;padding-left:17px;color:#58667b;font-size:12px;line-height:1.6}
   .article-source-list li{margin:3px 0}
   .tool-tip{margin-top:15px;background:#f4f6fa;padding:14px 16px;border-radius:11px;color:#68768c;font-size:11px;line-height:1.55}
-  .security-panel{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid #e5eaf2;background:#f8fafd;border-radius:13px;margin-top:19px}
-  .security-icon{width:30px;height:30px;border-radius:9px;background:#eaf1ff;color:#5676c5;display:grid;place-items:center;flex:0 0 30px}
-  .security-panel strong{display:block;color:#33435e;font-size:12px;margin-bottom:4px}
-  .security-panel p{margin:0;color:#7a879b;font-size:11px;line-height:1.55}
+  .security-panel{display:flex;align-items:flex-start;gap:12px;padding:18px;border:1px solid #ffc7b5;border-left:4px solid #ed704c;background:#fff3ed;border-radius:13px;margin-top:19px;box-shadow:0 8px 20px rgba(230,102,69,.08)}
+  .security-icon{width:32px;height:32px;border-radius:10px;background:#ffe0d3;color:#c9502e;display:grid;place-items:center;flex:0 0 32px}
+  .security-panel strong{display:block;color:#a84125;font-size:13px;margin-bottom:5px}
+  .security-panel p{margin:0;color:#775447;font-size:12px;line-height:1.6}
   .capability-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
   .capability{height:100%;display:flex;gap:14px;padding:18px;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(255,255,255,.055)}
   .capability-icon{width:36px;height:36px;flex:0 0 36px;border-radius:11px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#ffad8e;font-size:16px}
@@ -207,17 +207,17 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Бесплатный AI-генератор для ITSM и Service Desk</div>
-        <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 30 секунд</span></h1>
-        <p class="hero-lead">Вставьте список инцидентов, проблем и запросов или загрузите файл. Не нужно вручную разбирать обращения, искать повторы и оформлять инструкции с нуля. AI-генератор BPMSoft сгруппирует похожие случаи и подготовит статьи для вашей базы знаний.</p>
+        <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 5 секунд</span></h1>
+        <p class="hero-lead">AI-генератор BPMSoft ITSM сгруппирует похожие случаи и подготовит статьи для вашей базы знаний.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#tool">Сгенерировать статьи <span>↗</span></a><a class="btn-ghost" href="#how">Как это работает ↓</a></div>
         <div class="hero-meta"><span class="meta-item">Без регистрации</span><span class="meta-item">Файл обрабатывается в браузере</span><span class="meta-item">Разработка BPMSoft</span></div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="orbit"></div>
         <div class="preview-card">
-          <div class="preview-top"><div class="preview-label">AI Knowledge Generator</div><div class="live">● DEMO</div></div>
-          <div class="preview-title">4 обращения → 1 тема</div>
-          <div class="preview-sub">Поиск повторяющихся проблем</div>
+          <div class="preview-top"><div class="preview-label">AI Knowledge Generator</div></div>
+          <div class="preview-title">Повторяющиеся проблемы</div>
+          <div class="preview-sub">В одну статью для базы знаний</div>
           <div class="mini-row"><div class="mini-icon">↗</div><div style="flex:1"><div class="mini-line mid"></div><div class="mini-line short"></div></div></div>
           <div class="mini-row"><div class="mini-icon">↗</div><div style="flex:1"><div class="mini-line"></div><div class="mini-line mid"></div></div></div>
           <div class="mini-row"><div class="mini-icon">✦</div><div style="flex:1"><div class="mini-line mid"></div><div class="mini-line short"></div></div></div>
@@ -230,61 +230,33 @@
 
   <section id="how">
     <div class="wrap">
-      <div class="center"><div class="section-kicker">Как это работает</div><h2>Сохраните опыт команды<br>всего за 3 шага</h2><p class="section-lead">Опыт вашей команды часто остаётся в обращениях. Генератор найдёт повторяющиеся проблемы, объединит похожие случаи и подготовит черновики статей. Не придётся разбирать заявки и оформлять каждую инструкцию с нуля.</p></div>
+      <div class="center"><div class="section-kicker">Как это работает</div><h2>Сохраните опыт команды<br>за 3 шага</h2><p class="section-lead">Генератор найдёт повторяющиеся проблемы, объединит похожие случаи и подготовит статьи.</p></div>
       <div class="steps">
         <article class="step"><div class="step-num">01</div><h3>Добавьте обращения</h3><p>Вставьте список инцидентов, проблем и запросов или загрузите TXT- или CSV-файл.</p></article>
         <article class="step"><div class="step-num">02</div><h3>Запустите генерацию</h3><p>Генератор разделит обращения по типам, найдёт похожие случаи и объединит их в группы.</p></article>
-        <article class="step"><div class="step-num">03</div><h3>Получите статьи</h3><p>Посмотрите черновики, проверьте решения и скопируйте материалы в свою базу знаний.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Готовые статьи</h3><p>Вы получите статьи, проверите их и скопируете материалы в свою базу знаний.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="example-section" id="example">
-    <div class="wrap">
-      <div class="center"><div class="section-kicker">Пример группировки</div><h2>Как генератор находит<br>повторяющиеся проблемы?</h2><p class="section-lead">Несколько похожих обращений могут описывать одну и ту же проблему. Генератор объединяет их и помогает подготовить общую статью.</p></div>
-      <div class="case-flow">
-        <div class="case-box">
-          <h3>Исходные обращения</h3>
-          <div class="case-list">
-            <div class="case-item"><b>01</b>Не удаётся подключиться к VPN после смены пароля.</div>
-            <div class="case-item"><b>02</b>После обновления пароля VPN перестал подключаться.</div>
-            <div class="case-item"><b>03</b>Ошибка авторизации при подключении к VPN.</div>
-            <div class="case-item"><b>04</b>Сотрудник не может войти в корпоративную сеть через VPN.</div>
-          </div>
-        </div>
-        <div class="case-arrow">→</div>
-        <div class="case-box">
-          <h3>Результат анализа</h3>
-          <div class="group-result"><small>Одна повторяющаяся тема</small><strong>Проблемы с подключением к VPN</strong><p>Похожие обращения собраны в одну группу. На их основе можно подготовить общую статью с известными симптомами и способами решения.</p><span class="group-count">4 обращения · 1 черновик статьи</span></div>
-        </div>
-      </div>
-      <p class="section-note">Вместо четырёх отдельных инструкций команда получает одну статью по общей проблеме. Перед публикацией её нужно проверить и дополнить подтверждёнными решениями.</p>
-    </div>
-  </section>
 
   <section class="tool-section" id="tool">
     <div class="wrap">
-      <div class="center"><div class="section-kicker">Попробуйте инструмент</div><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Вставьте свои обращения или загрузите файл. Чем больше полезной информации о проблемах и их решениях, тем содержательнее будут черновики.</p></div>
+      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Вставьте свои обращения или загрузите файл. Чем больше полезной информации о проблемах и их решениях, тем содержательнее будут черновики.</p></div>
       <div class="tool-shell">
-        <div class="tool-head"><div class="tool-brand"><div class="brand-mark">✦</div><span>AI-генератор статей базы знаний</span></div><div class="tool-status">Демонстрационный режим</div></div>
+        <div class="tool-head"><div class="tool-brand"><div class="brand-mark">✦</div><span>AI-генератор статей базы знаний</span></div></div>
         <div class="tool-body">
           <div class="tool-intro"><div><h3>Исходные обращения</h3><p>Добавьте инциденты с решениями или без них, проблемы и запросы пользователей.</p></div><div class="step-pill">Шаг 1 · Добавьте данные</div></div>
           <div class="tabs"><button class="tab active" data-tab="text">Вставить текст</button><button class="tab" data-tab="file">Загрузить файл</button></div>
           <div id="textPanel" class="input-panel">
-            <div class="textarea-wrap"><textarea id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой...">Не удаётся подключиться к VPN после смены пароля.
-
-После обновления пароля VPN перестал подключаться.
-
-Ошибка авторизации при подключении к VPN.
-
-Сотрудник не может войти в корпоративную сеть через VPN.</textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
-            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><div class="format-list"><span>Инциденты</span><span>Проблемы</span><span>Запросы</span><span>Решения</span></div><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные в демонстрационный инструмент.</div></aside>
+            <div class="textarea-wrap"><textarea id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой..."></textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
+            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><div class="format-list"><span>Инциденты</span><span>Проблемы</span><span>Запросы</span><span>Решения</span></div><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные.</div></aside>
           </div>
           <div id="filePanel" style="display:none">
             <label class="file-drop" id="dropZone" for="fileInput"><div><div class="file-symbol">⇧</div><strong id="fileLabel">Перетащите файл сюда или выберите на компьютере</strong><span>Поддерживаются TXT и CSV · до 10 МБ</span><input id="fileInput" type="file" accept=".txt,.csv,text/plain,text/csv" /></div></label>
             <div class="field-hint"><span id="fileMeta">Файл будет прочитан в браузере и не отправится на сервер в этом прототипе.</span><span><button class="btn-sm" id="clearFile" type="button">Очистить</button></span></div>
           </div>
-          <div class="security-panel"><div class="security-icon">⌑</div><div><strong>Безопасность данных</strong><p>В целевом решении предусмотрена проверка текста на конфиденциальные данные: например, имена, IP-адреса и пароли. Перед публикацией статей всё равно проверьте и удалите чувствительную информацию.</p></div></div>
+          <div class="security-panel"><div class="security-icon">⌑</div><div><strong>Безопасность данных</strong><p>В целевом решении текст проверяется на конфиденциальные данные, например имена, IP-адреса и пароли. Перед публикацией статей проверьте материалы и удалите чувствительную информацию.</p></div></div>
           <div class="tool-actions"><small>Поддерживаемые форматы: TXT и CSV.</small><button class="btn btn-primary" id="generateBtn">Создать статьи <span>✦</span></button></div>
           <div class="result-section" id="resultSection">
             <div class="result-heading"><div><h3>Ваши статьи готовы</h3><p id="resultCount">Сводка появится после анализа обращений.</p></div><button class="btn-sm primary" id="copyAll">Скопировать статьи</button></div>
@@ -298,17 +270,6 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="center"><div class="section-kicker">Польза для команды</div><h2>Знания уже есть у вашей команды.<br>Помогите им не теряться</h2><p class="section-lead">Генератор помогает превратить накопленные обращения в материалы, которыми сможет пользоваться вся команда Service Desk.</p></div>
-      <div class="benefits">
-        <article class="benefit"><div class="benefit-icon">↻</div><h3>Не ищите повторы вручную</h3><p>ИИ объединяет похожие обращения и показывает, какие проблемы встречаются чаще.</p></article>
-        <article class="benefit"><div class="benefit-icon">▤</div><h3>Не оформляйте всё с нуля</h3><p>Генератор готовит черновики на основе уже накопленных решений и описаний.</p></article>
-        <article class="benefit"><div class="benefit-icon">◎</div><h3>Начните с частых проблем</h3><p>Список повторяющихся тем помогает понять, какие статьи подготовить в первую очередь.</p></article>
-        <article class="benefit"><div class="benefit-icon">✦</div><h3>Сохраняйте опыт команды</h3><p>Знания специалистов становятся доступнее для всей службы поддержки.</p></article>
-      </div>
-    </div>
-  </section>
 
   <section class="sofia" id="platform">
     <div class="wrap sofia-grid">
@@ -341,7 +302,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap foot"><div><strong>BPMSoft</strong> · Интеллектуальная автоматизация бизнес-процессов</div><div>Вторая версия концепта · Демонстрационный HTML-макет</div></div></footer>
+<footer><div class="wrap foot"><div><strong>BPMSoft</strong> · Интеллектуальная автоматизация бизнес-процессов</div></div></footer>
 <div class="toast" id="toast"></div>
 <script>
   const $ = (s, root=document) => root.querySelector(s);
