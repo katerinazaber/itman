@@ -90,7 +90,8 @@
   .security-icon{background:#ffd9ca}
   .security-panel strong{font-size:14px;color:#96391f}
   .security-panel p{color:#694639}
-  .step .step-copy-highlight{margin-top:auto;padding-top:12px}
+  .step .step-copy-highlight{margin-top:auto;padding:12px 14px;background:#fff0eb;border:1px solid #ffd8cb;border-radius:12px;color:#8e442e;font-weight:650;line-height:1.55}
+  .source-quality-note{font-size:11px!important;color:#66758c!important;margin:13px 0 0!important;line-height:1.55!important}
   .privacy{font-size:11px;color:#8a95a6;margin-top:15px;display:flex;gap:7px;line-height:1.45}
   .tool-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
   .tool-actions small{color:#8a95a6;font-size:11px}
@@ -115,6 +116,7 @@
   .sofia h2{color:white}.sofia .section-lead{color:#c2cde0}.sofia-points{display:grid;gap:13px;margin-top:26px}.sofia-point{display:flex;gap:11px;align-items:flex-start;color:#e4eaf4;font-size:13px}.check{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.1);color:#ff9b79;display:grid;place-items:center;flex:0 0 22px;font-weight:800}
   .lead-card{background:white;color:var(--ink);padding:25px;border-radius:19px;box-shadow:0 22px 55px rgba(0,0,0,.18)}
   .lead-card h3{font-size:19px;margin:0 0 7px;letter-spacing:-.025em}.lead-card>p{font-size:12px;color:var(--muted);margin:0 0 18px}
+  .form-section-label{font-size:12px;color:#52617c;margin:0 0 10px;font-weight:800}
   .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.form-field{display:grid;gap:5px}.form-field.full{grid-column:1/-1}.form-field label{font-size:10px;color:#64728a;font-weight:700}.form-field input,.form-field select{width:100%;border:1px solid #e0e5ed;border-radius:9px;padding:11px 12px;font-size:12px;outline:none;color:#26344b;background:white}.form-field input:focus,.form-field select:focus{border-color:#8099df}
   .form-note{font-size:10px;color:#8d98a8;line-height:1.45;margin:12px 0 15px}.lead-card .btn{width:100%;padding:13px;font-size:13px}
   .faq{background:#f6f7fa}.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.faq-item{border-bottom:1px solid #dfe5ed;padding:17px 0}.faq-item summary{font-size:14px;font-weight:750;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq-item summary:after{content:"+";font-size:18px;color:var(--orange)}.faq-item[open] summary:after{content:"−"}.faq-item p{font-size:12px;color:var(--muted);line-height:1.7;margin:12px 28px 0 0}
@@ -217,10 +219,10 @@
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow">Бесплатный AI-генератор для ITSM и Service Desk</div>
-        <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 30 секунд</span></h1>
+        <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 5 секунд</span></h1>
         <p class="hero-lead">Вставьте список инцидентов, проблем и запросов или загрузите файл. Не нужно вручную разбирать обращения, искать повторы и оформлять инструкции с нуля. AI-генератор BPMSoft ITSM сгруппирует похожие случаи и подготовит статьи для вашей базы знаний.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#tool">Сгенерировать статьи <span>↗</span></a><a class="btn-ghost" href="#how">Как это работает ↓</a></div>
-        <div class="hero-meta"><span class="meta-item">Без регистрации</span><span class="meta-item">Файл остаётся на вашем устройстве (обработка идёт в браузере)</span><span class="meta-item">Инструмент надёжного вендора BPMSoft</span></div>
+        <div class="hero-meta"><span class="meta-item">Без регистрации</span><span class="meta-item">Файл остаётся на вашем устройстве (обработка идёт в браузере)</span><span class="meta-item">Инструмент надежного вендора BPMSoft</span></div>
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="orbit"></div>
@@ -240,11 +242,11 @@
 
   <section id="how">
     <div class="wrap">
-      <div class="center"><h2>Сохраните опыт команды без ручного написания статей — всего за 3 шага</h2><p class="section-lead">У вашей команды уже есть накопленный опыт, но он часто остаётся разрозненным и не попадает в базу знаний. AI-генератор проанализирует обращения, найдёт повторяющиеся проблемы, объединит похожие случаи и превратит их в структурированные статьи. Без ручного разбора заявок и оформления инструкций с нуля.</p></div>
+      <div class="center"><h2>Сохраните опыт команды за 3 шага</h2><p class="section-lead">Опыт вашей команды часто теряется в потоке обращений. AI-генератор найдёт повторяющиеся проблемы, объединит похожие случаи и подготовит статьи для базы знаний без рутины</p></div>
       <div class="steps">
         <article class="step"><div class="step-num">01</div><h3>Добавьте обращения</h3><p>Вставьте список инцидентов, проблем и запросов или загрузите файл в формате TXT или CSV.</p></article>
         <article class="step"><div class="step-num">02</div><h3>Запустите генерацию</h3><p>AI-генератор разделит обращения по типам, найдёт похожие и объединит их.</p></article>
-        <article class="step"><div class="step-num">03</div><h3>Получите готовую статью</h3><p>Вы получите список готовых статей по распространённым проблемам с вариантами решений, шаблоны для случаев, требующих уточнения. Вам остаётся проверить результат и скопировать статьи в свою базу знаний.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Получите готовую статью</h3><p class="step-copy-highlight">Вы получите статьи, проверите их и скопируете материалы в свою базу знаний.</p></article>
       </div>
     </div>
   </section>
@@ -264,9 +266,8 @@
         <div class="case-arrow">→</div>
         <div class="case-box">
           <div class="group-result">
-            <small>Результат</small>
-            <strong>1 статья</strong>
-            <p>Со всеми известными симптомами и способами решения.</p>
+            <small>Результат:</small>
+            <strong>1 статья со всеми известные симптомы и способами решения</strong>
           </div>
         </div>
       </div>
@@ -275,7 +276,7 @@
 
   <section class="tool-section" id="tool">
     <div class="wrap">
-      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Добавьте свой список файлом или текстом. Чем больше исходной информации, тем точнее и содержательнее AI-генератор подготовит статьи.</p></div>
+      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Добавьте свой список файлом или текстом.</p></div>
       <div class="tool-shell">
         <div class="tool-head"><div class="tool-brand"><div class="brand-mark">✦</div><span>AI-генератор статей базы знаний</span></div></div>
         <div class="tool-body">
@@ -284,7 +285,7 @@
           <div class="tabs"><button class="tab active" data-tab="text">Вставить текст</button><button class="tab" data-tab="file">Загрузить файл</button></div>
           <div id="textPanel" class="input-panel">
             <div class="textarea-wrap"><textarea id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой..."></textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
-            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><ul class="add-list"><li>Инциденты с решениями.</li><li>Инциденты без решения.</li><li>Повторяющиеся проблемы.</li><li>Запросы пользователей.</li><li>Описания способов устранения проблем.</li></ul><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные в демонстрационный инструмент.</div></aside>
+            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><ul class="add-list"><li>Инциденты с решениями.</li><li>Инциденты без решения.</li><li>Повторяющиеся проблемы.</li><li>Запросы пользователей.</li><li>Описания способов устранения проблем.</li></ul><p class="source-quality-note">Чем больше исходной информации, тем точнее и содержательнее AI-генератор подготовит статьи.</p><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные в демонстрационный инструмент.</div></aside>
           </div>
           <div id="filePanel" style="display:none">
             <label class="file-drop" id="dropZone" for="fileInput"><div><div class="file-symbol">⇧</div><strong id="fileLabel">Перетащите файл сюда или выберите на компьютере</strong><span>Поддерживаются TXT и CSV · до 10 МБ</span><input id="fileInput" type="file" accept=".txt,.csv,text/plain,text/csv" /></div></label>
@@ -299,7 +300,7 @@
             <h4 class="article-list-label">Ваш список статей</h4>
             <div class="article-list" id="articleList"></div>
             <div class="tool-tip">Перед публикацией проверьте корректность технических инструкций и дополните информацию, если она требует уточнения.</div>
-            <div class="tool-actions"><small>Ваш список статей</small><button class="btn-sm" id="resetBtn">Сделать заново</button></div>
+            <div class="tool-actions"><button class="btn-sm" id="resetBtn">Сделать заново</button></div>
           </div>
         </div>
       </div>
@@ -323,7 +324,7 @@
     <div class="wrap sofia-grid">
       <div>
         <div class="section-kicker">BPMSoft 2.0 · AI-driven low-code</div>
-        <h2>Это только один из сценариев применения ИИ в ITSM с BPMSoft 2.0</h2>
+        <h2>Это только один из сценариев применения ИИ в ITSM с BPMSoft 2.0.</h2>
         <p class="section-lead">Платформа работает по принципу AI-driven low-code: чтобы создать или изменить ITSM-процесс, настроить инструмент для ИТ-службы или получить аналитику, достаточно описать задачу в чате. ИИ поможет выполнить её в закрытом контуре компании в едином окне.</p>
         <h3 class="capability-intro">Вы можете:</h3>
         <div class="capability-grid">
@@ -336,6 +337,7 @@
       <div class="lead-card">
         <h3>Посмотрите, что ещё можно автоматизировать с помощью BPMSoft 2.0</h3>
         <p>Оставьте заявку. Покажем возможности платформы на примере задач вашей ИТ-службы.</p>
+        <h4 class="form-section-label">Форма заявки:</h4>
         <form id="leadForm">
           <div class="form-grid">
             <div class="form-field"><label for="name">Имя *</label><input id="name" name="name" required placeholder="Как к вам обращаться" /></div>
@@ -345,7 +347,7 @@
             <div class="form-field full"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" /></div>
           </div>
           <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с политикой конфиденциальности.</p>
-          <button class="btn btn-primary" type="submit">Обсудить автоматизацию с экспертом ↗</button>
+          <button class="btn btn-primary" type="submit">Обсудить автоматизацию с экспертом</button>
         </form>
       </div>
     </div>
@@ -442,7 +444,7 @@
     const detailed=currentArticles.filter(a=>!a.needsCheck&&!a.isRequest).length;
     const unclear=currentArticles.filter(a=>a.needsCheck).length;
     const requests=currentArticles.filter(a=>a.isRequest).length;
-    const stats=[[''+total,'Всего обработано обращений'],[''+repeats,'Найдено повторяющихся групп'],[''+detailed,'Подготовлено подробных статей'],[''+unclear,'Черновиков требуют уточнения'],[''+requests,'Подготовлено шаблонов запросов']];
+    const stats=[[''+total,'Всего обработано'],[''+repeats,'Найдено повторяющихся групп'],[''+detailed,'Подготовлено подробных статей'],[''+unclear,'Создано черновиков, требующих уточнения'],[''+requests,'Подготовлено шаблонов запросов']];
     $('#statGrid').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join('');
     $('#resultCount').textContent='Система проанализировала обращения, нашла повторяющиеся темы и подготовила материалы для базы знаний.';
     $('#resultSection').classList.add('show');
