@@ -134,7 +134,7 @@
   .article-source-list{margin:9px 0 0;padding-left:17px;color:#58667b;font-size:12px;line-height:1.6}
   .article-source-list li{margin:3px 0}
   .tool-tip{margin-top:15px;background:#f4f6fa;padding:14px 16px;border-radius:11px;color:#68768c;font-size:11px;line-height:1.55}
-  .security-panel{display:flex;align-items:flex-start;gap:12px;padding:18px;border:1px solid #ffc7b5;border-left:4px solid #ed704c;background:#fff3ed;border-radius:13px;margin-top:19px;box-shadow:0 8px 20px rgba(230,102,69,.08)}
+  .security-panel{display:flex;align-items:flex-start;gap:12px;padding:18px;border:1px solid #ffb69e;border-left:5px solid #f16642;background:#fff0e8;border-radius:13px;margin-top:19px;box-shadow:0 10px 24px rgba(230,102,69,.15)}
   .security-icon{width:32px;height:32px;border-radius:10px;background:#ffe0d3;color:#c9502e;display:grid;place-items:center;flex:0 0 32px}
   .security-panel strong{display:block;color:#a84125;font-size:13px;margin-bottom:5px}
   .security-panel p{margin:0;color:#775447;font-size:12px;line-height:1.6}
@@ -250,13 +250,13 @@
           <div class="tabs"><button class="tab active" data-tab="text">Вставить текст</button><button class="tab" data-tab="file">Загрузить файл</button></div>
           <div id="textPanel" class="input-panel">
             <div class="textarea-wrap"><textarea id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой..."></textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
-            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><div class="format-list"><span>Инциденты</span><span>Проблемы</span><span>Запросы</span><span>Решения</span></div><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные.</div></aside>
+            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><div class="format-list"><span>Инциденты</span><span>Проблемы</span><span>Запросы</span><span>Решения</span></div><div class="privacy">ⓘ Не добавляйте пароли и другие секретные данные в демонстрационный инструмент.</div></aside>
           </div>
           <div id="filePanel" style="display:none">
             <label class="file-drop" id="dropZone" for="fileInput"><div><div class="file-symbol">⇧</div><strong id="fileLabel">Перетащите файл сюда или выберите на компьютере</strong><span>Поддерживаются TXT и CSV · до 10 МБ</span><input id="fileInput" type="file" accept=".txt,.csv,text/plain,text/csv" /></div></label>
             <div class="field-hint"><span id="fileMeta">Файл будет прочитан в браузере и не отправится на сервер в этом прототипе.</span><span><button class="btn-sm" id="clearFile" type="button">Очистить</button></span></div>
           </div>
-          <div class="security-panel"><div class="security-icon">⌑</div><div><strong>Безопасность данных</strong><p>В целевом решении текст проверяется на конфиденциальные данные, например имена, IP-адреса и пароли. Перед публикацией статей проверьте материалы и удалите чувствительную информацию.</p></div></div>
+          <div class="security-panel"><div class="security-icon">⌑</div><div><strong>Безопасность данных</strong><p>В целевом решении предусмотрена проверка текста на конфиденциальные данные: например, имена, IP-адреса и пароли. Перед публикацией статей всё равно проверьте и удалите чувствительную информацию.</p></div></div>
           <div class="tool-actions"><small>Поддерживаемые форматы: TXT и CSV.</small><button class="btn btn-primary" id="generateBtn">Создать статьи <span>✦</span></button></div>
           <div class="result-section" id="resultSection">
             <div class="result-heading"><div><h3>Ваши статьи готовы</h3><p id="resultCount">Сводка появится после анализа обращений.</p></div><button class="btn-sm primary" id="copyAll">Скопировать статьи</button></div>
