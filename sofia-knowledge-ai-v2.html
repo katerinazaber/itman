@@ -204,7 +204,7 @@
     .sofia:after{font-size:180px}
     .foot{flex-direction:column;align-items:flex-start}
   }
-.eyebrow:before,.step:before{display:none}.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.security-panel{margin-bottom:20px}[hidden]{display:none!important}</style>
+.eyebrow:before,.step:before{display:none}.stat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.security-panel{margin-bottom:20px}[hidden]{display:none!important}.article-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,32%);grid-template-columns:none;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px;align-items:start}.article-list .article-card{scroll-snap-align:start;min-width:0}@media(max-width:600px){.article-list{grid-auto-columns:85%}}</style>
 </head>
 <body>
 <header class="topbar">
@@ -296,7 +296,7 @@
           <p style="text-align:center;font-size:12px;color:var(--muted)">Нажимая «Создать статьи», вы соглашаетесь с <a href="#terms" id="termsLink">условиями использования AI-генератора</a>.</p>
 <dialog id="terms" style="max-width:min(680px,90vw);border:1px solid #e4e9f1;border-radius:16px;padding:24px;color:var(--ink)"><h3>Условия использования AI-генератора</h3><p>Загружая информацию / файл в AI-генератор статей базы знаний, пользователь соглашается со следующими условиями:</p><ul><li>пользователю предоставляется удаленный доступ к AI-генератору, что не предоставляет пользователю каких-либо прав на использование ПО BPMSoft (не является лицензией);</li><li>пользователь вправе копировать статью, созданную AI-генератором, для её использования исключительно в некоммерческих целях, для ведения собственной деятельности;</li><li>статья, созданная AI-генератором, может содержать неточности. ООО «БПМСофт» не отвечает за содержание ответов AI-генератора, за решения, принятые пользователем на их основе;</li><li>пользователь самостоятельно определяет содержание загружаемой информации / файлов;</li><li>пользователь подтверждает, что ознакомлен с тем, что:<p>А) не рекомендовано загружать в AI-генератор конфиденциальную информацию, а также любые персональные данные;</p><p>Б) запрещено загружать в AI-генератор любую информацию, запрещенную законодательством Российской Федерации.</p></li></ul><form method="dialog"><button class="btn-sm primary">Закрыть</button></form></dialog>
 <div class="result-section" id="resultSection">
-            <div class="result-heading"><div><h3>Ваши статьи готовы!</h3><p id="resultCount">Система проанализировала обращения, нашла повторяющиеся темы и подготовила материалы для базы знаний.</p></div><button class="btn-sm primary" id="copyAll" hidden>Скопировать статьи</button></div>
+            <div class="result-heading"><div><h3>Ваши статьи готовы!</h3><p id="resultCount">AI-генератор проанализировал обращения, нашёл повторяющиеся темы и подготовил материалы для базы знаний.</p></div><button class="btn-sm primary" id="copyAll" hidden>Скопировать статьи</button></div>
             <h4 class="summary-label">Сводка анализа:</h4>
             <div class="stat-grid" id="statGrid"></div>
             <h4 class="article-list-label">Ваш список статей</h4>
@@ -449,7 +449,7 @@
     const requests=currentArticles.filter(a=>a.isRequest).length;
     const stats=[[''+total,'Всего обработано'],[''+repeats,'Найдено повторений'],[''+currentArticles.length,'Подготовлено статей']];
     $('#statGrid').innerHTML=stats.map(([v,l])=>`<div class="stat"><strong>${v}</strong><span>${l}</span></div>`).join('');
-    $('#resultCount').textContent='Система проанализировала обращения, нашла повторяющиеся темы и подготовила материалы для базы знаний.';
+    $('#resultCount').textContent='AI-генератор проанализировал обращения, нашёл повторяющиеся темы и подготовил материалы для базы знаний.';
     $('#resultSection').classList.add('show');
     $('#resultSection').scrollIntoView({behavior:'smooth',block:'start'});
   }
