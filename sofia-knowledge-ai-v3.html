@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>AI-генератор статей для ITSM и Service Desk | BPMSoft — версия 3</title>
+<style>
+:root{--ink:#1e2533;--muted:#5d6676;--line:#dfe3eb;--orange:#eb6012;--light:#f3f4f7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.5 facr,Fact,Arial,sans-serif;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.wrap{width:min(1240px,90%);margin:auto}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+button,a,.file-drop{cursor:pointer;transition:.2s}
+button{border:none;background:none}
+:focus-visible{outline:3px solid #568afa;outline-offset:3px}
+svg{width:30px;display:block}
+.nav,.brand,.nav-links,.hero-actions,.hero-meta,.step-num,.tool-brand,.tool-actions,.field-hint,.result-heading,.capability,.security-panel,.tabs{display:flex;align-items:center;gap:18px}
+.nav,.tool-actions,.field-hint,.result-heading{justify-content:space-between}
+.nav{height:82px;font-size:15px;font-weight:600}
+.brand{font-size:23px;line-height:1;letter-spacing:-.7px;gap:10px}
+.brand small{display:block;font-size:10px;letter-spacing:1.6px;margin-top:5px}
+.brand-mark{background:var(--orange);color:white;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;font-size:26px}
+.nav-links{gap:32px}
+.nav-links a:hover,#termsLink,.section-kicker{color:#c84a08}
+.nav-cta,.btn,.btn-sm,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 24px;min-height:56px;border-radius:99px;font-weight:600;line-height:1.2;text-align:center}
+.nav-cta,.btn-sm,.btn-ghost{border:1px solid #c7cbd3}
+.nav-cta,.btn-sm{min-height:44px;padding:0 19px;font-size:15px}
+.nav-cta,.btn,.primary{color:white;background:var(--orange);border:none}
+.btn-ghost{border-color:#ffffff50;background:#ffffff09}
+.btn:hover,.nav-cta:hover,.primary:hover{background:#ce4906}
+.btn-ghost:hover,.btn-sm:not(.primary):hover{background:#818ab433}
+section{padding:88px 0}
+.hero,.sofia{background:radial-gradient(ellipse at 92% 6%,#eb601236,transparent 36%),radial-gradient(ellipse at 59% 100%,#744ddb44,transparent 49%),#191f30;color:white;position:relative;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0b 1px,transparent 1px),linear-gradient(90deg,#ffffff0b 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+.hero{padding:62px 0}
+.hero-grid,.sofia-grid,.steps,.case-flow,.input-panel,.stat-grid,.form-grid,.benefits{display:grid;align-items:center;grid-template-columns:52% 48%}
+.art{width:100%}
+.eyebrow,.section-kicker{font-size:15px;font-weight:600;color:#ffad7a}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.04}
+h1{font-size:clamp(42px,5vw,72px);margin:20px 0}
+.hero-time{color:#ff8646}
+.hero-lead,.sofia .section-lead{font-size:clamp(17px,1.3vw,19px);color:#d7dae5;max-width:595px}
+.hero-actions{margin:29px 0 24px;flex-wrap:wrap;gap:12px}
+.hero-actions span{font-size:21px}
+.hero-meta{flex-wrap:wrap;font-size:14px;gap:8px 18px}
+.meta-item:before{content:"✓";color:#ff9358;margin-right:6px}
+.notice{display:block;font-size:12px;color:#b8bfd1;margin-top:9px}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.09}
+h3{font-size:22px;line-height:1.2;margin-bottom:12px;letter-spacing:-.02em}
+.center{max-width:890px;margin:0 auto 44px;text-align:center}
+.section-lead{margin:18px auto 0;font-size:18px;max-width:780px}
+p,li,.field-hint,small{color:var(--muted)}
+.steps,.stat-grid{grid-template-columns:repeat(3,1fr);gap:42px;align-items:start}
+.step-num{font-size:32px;font-weight:bold;margin-bottom:22px;color:var(--orange)}
+.step-num svg,.benefit-icon svg,.capability-icon svg{background:#fff0e7;color:var(--orange);width:56px;padding:13px;border-radius:16px}
+.step:not(:last-child) .step-num:after{content:"";flex:1;border-top:2px dashed #d1d6e0}
+.example-section,.benefits-section,.side-help,.stat-grid{background:var(--light)}
+.case-flow{grid-template-columns:1fr 54px 1fr;gap:20px}
+.case-item{padding:17px 0 17px 44px;position:relative}
+.case-item+.case-item,.capability{border-top:1px solid var(--line)}
+.case-item b{position:absolute;left:0;color:#c44906}
+.case-arrow{font-size:46px;color:var(--orange);text-align:center}
+.group-result,.lead-card,.tool-shell{background:white;color:var(--ink);border-radius:24px;padding:clamp(22px,3vw,44px)}
+.group-result strong,.group-result small{display:block;color:#b74606}
+.group-result h3{margin:24px 0;font-size:28px}
+.group-result p{margin:6px 0 18px}
+.tool-shell{border:1px solid var(--line);padding:0;box-shadow:0 18px 55px #1f27370d;max-width:1100px;margin:auto}
+.tool-head{background:#232b3b;color:white;padding:18px 4%;border-radius:23px 23px 0 0;font-weight:bold;font-size:19px}
+.brand-mark{flex:none}
+.tool-body{padding:4%}
+.warning,#status:not(:empty),form output:not(:empty){display:block;background:#fff2e8;color:#843702;padding:14px 18px;border-radius:12px;margin:18px 0;font-size:15px}
+.security-panel{align-items:start;padding:22px;background:#f5f7fb;border-radius:16px;font-size:14px}
+.security-icon,.file-symbol{color:var(--orange)}
+.security-panel p{margin-top:5px;font-size:14px!important}
+.security-panel hr+p{font-weight:bold;color:var(--ink)}
+.tabs{margin:28px 0 18px;border-bottom:1px solid var(--line)}
+.tab{padding:13px 6px;font-weight:bold;border-bottom:3px solid transparent}
+.active{color:#c14908;border-color:var(--orange)}
+.input-panel,.sofia-grid{grid-template-columns:1.5fr 1fr;align-items:start;gap:24px}
+textarea,input:not([type=checkbox]){width:100%;border:1px solid #c7cbd3;padding:13px;border-radius:10px;background:white}
+textarea{min-height:325px;resize:vertical}
+.field-hint,.side-help,.form-note{font-size:14px}
+.side-help{padding:20px;border-radius:14px}
+.side-help p,.lead-card p{margin:10px 0}
+ul{padding-left:22px}
+li::marker{color:var(--orange)}
+.tool-actions{margin:24px 0 12px}
+#termsLink{text-decoration:underline}
+.file-drop{display:grid;text-align:center;place-items:center;padding:44px 15px;border:2px dashed #acb6cb;border-radius:14px;margin-bottom:14px}
+.file-drop span,.file-symbol svg{display:block;margin:10px auto}
+.file-drop:hover,.drag{background:#fff4ea;border-color:var(--orange)}
+#fileInput{display:none}
+dialog::backdrop{background:#11192dcc}
+.result-section{padding-top:36px;margin-top:32px;border-top:1px solid var(--line)}
+h4{margin:18px 0 10px}
+.stat-grid{padding:20px;border-radius:14px;gap:10px;text-align:center}
+.stat-grid b{display:block;font-size:32px;color:#c14908}
+.article-list{display:flex;gap:18px;overflow:auto;scroll-snap-type:x proximity;padding:4px 4px 18px}
+.article-list article{flex:0 0 min(360px,92%);border:1px solid var(--line);border-radius:18px;padding:21px;scroll-snap-align:start}
+.article-list h3{margin:15px 0}
+.locked{filter:blur(5px);user-select:none;margin-top:14px}
+pre{white-space:pre-wrap;font:inherit;max-height:300px;overflow:auto}
+.benefits{grid-template-columns:repeat(4,1fr);gap:28px;align-items:start}
+.benefit-icon{margin-bottom:20px}
+.sofia-grid{grid-template-columns:1.2fr 1fr;gap:6%}
+.sofia h2,.capability-intro{margin:18px 0}
+.capability{padding:20px 0;border-color:#ffffff30;align-items:start}
+.capability p{color:#ccd2e3}
+.capability h3{font-size:19px}
+.capability-icon{flex:none}
+.capability-icon svg{width:46px;padding:10px;background:#ffffff10;color:#ff995f}
+.form-grid{grid-template-columns:1fr 1fr;gap:15px}
+.full{grid-column:1/-1}
+.form-field label{display:block;font-size:14px;margin:6px 0}
+.lead-card .btn{width:100%;margin-top:12px;padding-block:12px}
+.toast:not(:empty){position:fixed;bottom:20px;left:5%;background:#232b3b;color:white;padding:14px;border-radius:10px}
+@media(max-width:1100px){
+.nav-links{gap:16px;font-size:14px}
+.hero-actions a{padding:0 16px;font-size:15px}
+.benefits{grid-template-columns:1fr 1fr}
+.sofia-grid{gap:28px}
+}
+@media(max-width:960px){
+.nav{height:auto;flex-wrap:wrap;padding:16px 0}
+.nav-links{order:3;width:100%;justify-content:center}
+.hero-grid,.case-flow,.sofia-grid,.input-panel{grid-template-columns:1fr}
+.hero-grid{justify-items:center}
+.art{max-width:490px;margin-top:22px}
+.case-arrow{transform:rotate(90deg)}
+.steps{gap:18px}
+.step-num{gap:10px}
+section{padding:58px 0}
+}
+@media(max-width:700px){
+.nav-cta{font-size:13px;padding:0 12px}
+.brand{font-size:19px;gap:6px}
+.nav-links{font-size:12px;gap:12px;text-align:center}
+.hero{padding:36px 0 24px}
+h1{font-size:10.4vw}
+.eyebrow{font-size:14px}
+.hero-actions a,.tool-actions button,#openDownload{width:100%}
+.hero-lead,.section-lead{font-size:16px}
+.steps,.benefits,.form-grid{grid-template-columns:1fr}
+.step{padding-left:30px;border-left:2px dashed var(--line)}
+.step-num{margin-bottom:12px}
+.center{text-align:left;margin-bottom:28px}
+.tool-actions,.result-heading,.security-panel{flex-direction:column;align-items:start}
+.security-panel{padding:14px}
+.tool-body{padding:20px 14px}
+.tab{font-size:14px}
+.stat-grid{font-size:12px;padding:12px 4px}
+.stat-grid b{font-size:24px}
+textarea{min-height:220px}
+.field-hint{flex-wrap:wrap;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero-actions svg{width:20px}
+.article-list-label{display:flex;align-items:center;gap:8px}
+.article-list-label button{padding:0;width:44px;flex:none}
+.article-list-label button:first-child{margin-left:auto}
+.locked{max-height:68px;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+.security-icon,.step-num svg,.hero-actions svg{flex:none}
+.security-panel>div:last-child{flex:1}
+.art{height:auto;aspect-ratio:610/510}
+.art svg{width:24px}
+.hero-grid>div{width:100%}
+.hero-grid h1{font-size:clamp(42px,4.85vw,69px)}
+.hero-actions a{white-space:normal}
+.hero-meta,.nav-links,.tabs{overflow-wrap:normal}
+.form-field input,textarea{font-size:16px}
+#fileLabel,.article-list article,pre{overflow-wrap:anywhere}
+@media(max-width:960px){
+.hero-grid h1{font-size:clamp(32px,9.95vw,62px)}
+.hero-grid>div{max-width:620px}
+.hero-grid{justify-items:center}
+.nav{display:grid;grid-template-columns:1fr auto;gap:14px 8px}
+.nav-links{grid-column:1/-1}
+.nav-cta{justify-self:end}
+}
+@media(max-width:540px){
+.nav-links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;line-height:1.28}
+.nav-links a{display:grid;align-items:center;min-height:36px;text-wrap:balance}
+.nav{padding:12px 0 8px;row-gap:10px}
+.nav-cta{max-width:46vw;font-size:clamp(12px,3.2vw,14px);padding:6px 10px}
+.brand-mark{width:34px;height:34px;font-size:22px}
+.brand{font-size:18px}
+.hero-grid h1{font-size:9.95vw}
+.hero-meta{display:grid;grid-template-columns:auto 1fr;font-size:13px;gap:6px 12px}
+.meta-item:last-child{grid-column:1/-1}
+.step{padding-left:18px}
+.stat-grid{gap:4px;font-size:clamp(11px,3vw,13px)}
+.stat-grid span{overflow-wrap:anywhere}
+.lead-card .btn{padding-inline:12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <div class="brand"><div class="brand-mark">B</div><div>BPMSoft<small>ITSM · AI</small></div></div>
+    <nav class="nav-links"><a href="#how">Как это работает</a><a href="#example">Как это выглядит?</a><a href="#tool">Создать статьи</a></nav>
+    <a class="nav-cta" href="#tool">Попробовать бесплатно</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Бесплатный AI-генератор для ITSM и Service Desk</div>
+        <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 5 секунд</span></h1>
+        <p class="hero-lead">Добавьте описания инцидентов, обращений вместе с решениями или загрузите файл. Не нужно вручную разбирать запросы, искать повторы и оформлять инструкции с нуля. AI-генератор BPMSoft ITSM сгруппирует похожие случаи и подготовит статьи для вашей базы знаний.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#tool">Сгенерировать статьи <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a><a class="btn-ghost" href="#how">Как это работает ↓</a></div>
+        <div class="hero-meta"><span class="meta-item">Бесплатно</span><span class="meta-item">Без регистрации</span><span class="meta-item">Обработка данных на территории РФ*</span></div><small class="notice">* Для планируемого сервиса. В этой версии обработка локальная, без LLM.</small>
+      </div>
+      <svg class="art" role="img" aria-label="Три обращения Service Desk объединяются в статью базы знаний" viewBox="0 0 610 510" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#475373"/><stop offset="1" stop-color="#242b44"/></linearGradient>
+<linearGradient id="paper" x2=".6" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#dfe4ff"/></linearGradient>
+<linearGradient id="flow"><stop stop-color="#9b93ff"/><stop offset="1" stop-color="#ff9957"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#ff7734" stop-opacity=".65"/><stop offset="1" stop-color="#ff7734" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="none" stroke="url(#flow)" stroke-width="2.5"><path d="M136 136C270 136 166 255 350 255M136 374C270 374 166 255 350 255"/><path d="M140 255h204v1"/></g><g transform="translate(9 94)"><rect width="171" height="84" rx="17" fill="url(#glass)" stroke="#858dad"/><g transform="translate(15 15)" style="color:#afa0ff"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></g><text x="49" y="33" fill="white" font-size="16" font-weight="bold">INC-1041</text><path d="M19 51h130M19 65h87" stroke="#909bbc" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(33 213)"><rect width="171" height="84" rx="17" fill="url(#glass)" stroke="#858dad"/><g transform="translate(15 15)" style="color:#81bcff"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></g><text x="49" y="33" fill="white" font-size="16" font-weight="bold">INC-1042</text><path d="M19 51h130M19 65h111" stroke="#909bbc" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(9 332)"><rect width="171" height="84" rx="17" fill="url(#glass)" stroke="#858dad"/><g transform="translate(15 15)" style="color:#ffad7d"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></g><text x="49" y="33" fill="white" font-size="16" font-weight="bold">INC-1043</text><path d="M19 51h130M19 65h76" stroke="#909bbc" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(346 65) skewY(9)">
+<rect x="34" y="-25" width="216" height="341" rx="21" fill="#58479f" stroke="#9582ff"/>
+<rect x="18" y="-12" width="216" height="341" rx="21" fill="#9385f7" stroke="#d4cbff"/>
+<rect width="216" height="341" rx="21" fill="url(#paper)"/>
+<path d="M24 28q14-5 25 2 11-7 25-2v32q-14-5-25 2-11-7-25-2z" fill="#7764eb"/><path d="M49 30v32" stroke="white" stroke-width="2"/>
+<text x="23" y="101" font-size="23" font-weight="700" fill="#232b3b">База знаний</text>
+<path d="M27 124h162M27 139h111" stroke="#a9b3d2" stroke-width="7" stroke-linecap="round"/>
+<rect x="21" y="166" width="174" height="147" rx="12" fill="white"/><text x="37" y="198" font-size="17" font-weight="bold" fill="#232b3b">Решение</text>
+<path d="M64 224h111M64 253h85M64 282h98" stroke="#bdc6e1" stroke-width="7" stroke-linecap="round"/>
+<path d="M36 222l5 5 9-11M36 251l5 5 9-11M36 280l5 5 9-11" stroke="#7560ef" fill="none" stroke-width="3"/>
+</g>
+<circle cx="276" cy="255" r="95" fill="url(#halo)"/><g transform="translate(276 255) rotate(-10)"><rect x="-40" y="-40" width="80" height="80" rx="22" fill="#ff742e" stroke="#ffbd84" stroke-width="2"/><path fill="white" d="M-5-22Q-3-2 17 1Q-3 4-5 25Q-8 4-28 1Q-8-2-5-22M16-27Q17-17 26-16Q17-15 16-6Q15-15 6-16Q15-17 16-27"/></g></svg>
+    </div>
+  </section>
+  <section id="how">
+    <div class="wrap">
+      <div class="center"><h2>Сохраните опыт команды за 3 шага</h2><p class="section-lead">Опыт вашей команды часто теряется в потоке обращений. AI-генератор найдёт повторяющиеся проблемы, решения, объединит похожие случаи и подготовит статьи для базы знаний без рутины</p></div>
+      <div class="steps">
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg>01</div><h3>Добавьте обращения</h3><p>Вставьте описания инцидентов, проблем и запросов с решениями или загрузите файл в формате XLSX, CSV, TXT или PDF.</p></article>
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h6v6H3zM15 14h6v6h-6zM9 7h8v4M15 17H7v-4"/></svg>02</div><h3>Запустите генерацию</h3><p>AI-генератор разделит обращения по типам, найдёт похожие и объединит их.</p></article>
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM8 9h8M8 13h8M8 17h5"/></svg>03</div><h3>Получите готовые статьи</h3><p class="step-copy-highlight">Посмотрите результаты анализа, оставьте контактные данные и скачайте материалы для своей базы знаний.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="example-section" id="example">
+    <div class="wrap">
+      <div class="center"><h2>Как это выглядит?</h2><p class="section-lead">4 обращения с похожей проблемой:</p></div>
+      <div class="case-flow">
+        <div class="case-box">
+          <div class="case-list">
+            <div class="case-item"><b>01</b>Не удаётся подключиться к VPN после смены пароля. Решение: Обновить сохранённые учётные данные.</div>
+            <div class="case-item"><b>02</b>После обновления пароля VPN перестал подключаться. Решение: Повторно авторизоваться с новым паролем.</div>
+            <div class="case-item"><b>03</b>Ошибка авторизации при подключении к VPN. Решение: Удалить сохранённый пароль и ввести актуальный.</div>
+            <div class="case-item"><b>04</b>Сотрудник не может войти в корпоративную сеть через VPN. Решение: Обновить данные авторизации в VPN-клиенте.</div>
+          </div>
+        </div>
+        <div class="case-arrow">→</div>
+        <div class="case-box">
+          <div class="group-result">
+            <small>Результат:</small>
+            <strong>1 статья с описанием проблемы, известными симптомами и способами решения</strong><h3>Как восстановить доступ к VPN</h3><b>Симптомы</b><p>VPN не подключается или сообщает об ошибке авторизации после смены пароля.</p><b>Решение</b><ol><li>Удалите сохранённый пароль в VPN-клиенте.</li><li>Введите актуальный пароль.</li><li>Повторно авторизуйтесь.</li></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-section" id="tool">
+    <div class="wrap">
+      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Добавьте обращения и найденные решения в виде текста или файла.</p></div>
+      <div class="tool-shell">
+        <div class="tool-head"><div class="tool-brand"><div class="brand-mark">✦</div><span>AI-генератор статей базы знаний</span></div></div>
+        <div class="tool-body">
+          <div class="tool-intro"><div><h3>Исходные обращения</h3><p>Добавьте одно или несколько описаний обращений и способов их решения.</p></div></div>
+          <p class="warning">Демонстрационный режим. Обращения обрабатываются в браузере по правилам, без ИИ. Сведения о сервере и территории обработки ниже относятся к планируемому сервису и требуют подтверждения.</p><div class="security-panel"><div class="security-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg></div><div><strong>Безопасность данных</strong><p>AI-генератор размещён на защищённом облачном сервере ООО «БПМСофт». <b>Данные обрабатываются на территории РФ и не передаются за её пределы.</b></p><hr style="border:0;border-top:1px solid #e4e9f1;margin:14px 0"><p>Не загружайте конфиденциальную информацию, пароли, персональные и иные чувствительные данные. Не допускается загружать информацию, запрещённую законодательством РФ.</p><p style="margin-top:12px;font-size:11px">Пользователь самостоятельно определяет содержание загружаемых данных. ИИ может допускать ошибки. ООО «БПМСофт» не несёт ответственности за сгенерированные материалы и решения, принятые на их основе.</p></div></div>
+          <div class="tabs"><button class="tab active" data-tab="text">Вставить текст</button><button class="tab" data-tab="file">Загрузить файл</button></div>
+          <div id="textPanel" class="input-panel">
+            <div class="textarea-wrap"><textarea aria-label="Исходные обращения" maxlength="500000" id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой..."></textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
+            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><ul class="add-list"><li>Инциденты с решениями.</li><li>Инциденты без решения.</li><li>Повторяющиеся проблемы.</li><li>Запросы пользователей.</li><li>Описания способов устранения проблем.</li></ul><p class="source-quality-note">Чем подробнее вы опишете проблему и найденные решения, тем содержательнее будут статьи. Если решение не указано, AI-генератор подготовит черновик, который нужно будет дополнить.</p></aside>
+          </div>
+          <div id="filePanel" style="display:none">
+            <label tabindex="0" role="button" class="file-drop" id="dropZone" for="fileInput"><div><div class="file-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg></div><strong id="fileLabel">Перетащите файл сюда или выберите на компьютере</strong><span>Поддерживаются XLSX, CSV, TXT и PDF · до 10 МБ</span><input id="fileInput" type="file" accept=".txt,.csv,.pdf,.xlsx" /></div></label>
+            <p>В таблице укажите заголовки «Описание» и «Решение». Для TXT и CSV используйте UTF-8. PDF должен содержать текст.</p><div class="field-hint"><span id="fileMeta">Файл будет прочитан в браузере и не отправится на сервер в этом прототипе.</span><span><button class="btn-sm" id="clearFile" type="button">Очистить</button></span></div>
+          </div>
+          
+          <div class="tool-actions"><small>Поддерживаемые форматы: XLSX, CSV, TXT и PDF.</small><button class="btn btn-primary" id="generateBtn">Создать статьи <span>✦</span></button></div>
+          <div role="status" id="status"></div><p style="text-align:center;font-size:12px;color:var(--muted)">Нажимая «Создать статьи», вы соглашаетесь с <a href="#terms" id="termsLink">условиями использования AI-генератора</a>.</p>
+<dialog id="terms" style="max-width:min(680px,90vw);border:1px solid #e4e9f1;border-radius:16px;padding:24px;color:var(--ink)"><h3>Условия использования AI-генератора</h3><p>Загружая информацию / файл в AI-генератор статей базы знаний, пользователь соглашается со следующими условиями:</p><ul><li>пользователю предоставляется удаленный доступ к AI-генератору, что не предоставляет пользователю каких-либо прав на использование ПО BPMSoft (не является лицензией);</li><li>пользователь вправе копировать статью, созданную AI-генератором, для её использования исключительно в некоммерческих целях, для ведения собственной деятельности;</li><li>статья, созданная AI-генератором, может содержать неточности. ООО «БПМСофт» не отвечает за содержание ответов AI-генератора, за решения, принятые пользователем на их основе;</li><li>пользователь самостоятельно определяет содержание загружаемой информации / файлов;</li><li>пользователь подтверждает, что ознакомлен с тем, что:<p>А) не рекомендовано загружать в AI-генератор конфиденциальную информацию, а также любые персональные данные;</p><p>Б) запрещено загружать в AI-генератор любую информацию, запрещенную законодательством Российской Федерации.</p></li></ul><form method="dialog"><button class="btn-sm primary">Закрыть</button></form></dialog>
+<div hidden class="result-section" id="resultSection">
+            <div class="result-heading"><div><h3>Ваши статьи готовы!</h3><p id="resultCount">AI-генератор проанализировал обращения, нашёл повторяющиеся темы и подготовил материалы для базы знаний.</p></div><button class="btn-sm primary" id="copyAll" hidden>Скопировать статьи</button></div>
+            <h4 class="summary-label">Сводка анализа:</h4>
+            <div class="stat-grid" id="statGrid"></div>
+            <h4 class="article-list-label">Ваш список статей<button id="previous" class="btn-sm" aria-label="Предыдущая статья">←</button><button id="next" class="btn-sm" aria-label="Следующая статья">→</button></h4>
+            <div tabindex="0" aria-label="Ваш список статей" class="article-list" id="articleList"></div><button class="btn btn-primary" id="openDownload" style="margin-top:20px">Скачать статьи</button><div class="lead-card" hidden id="downloadGate" style="margin-top:20px;border:1px solid var(--line);box-shadow:none"><h3>Заберите готовые статьи для вашей базы знаний</h3><p>Заполните короткую форму, чтобы скачать все подготовленные материалы.</p><form id="downloadForm"><div class="form-grid"><div class="form-field"><label for="dlName">Имя *</label><input id="dlName" required autocomplete="given-name"></div><div class="form-field"><label for="dlCompany">Компания *</label><input id="dlCompany" required autocomplete="organization"></div><div class="form-field full"><label for="dlEmail">Корпоративная почта *</label><input id="dlEmail" type="email" required autocomplete="email"></div><div class="form-field full"><label for="dlRole">Должность</label><input id="dlRole" autocomplete="organization-title"></div></div><div class="form-field"><label for="dlPhone">Телефон</label><input id="dlPhone" type="tel" autocomplete="tel"></div><p class="form-note"><label><input type="checkbox" required> Согласие на обработку персональных данных (демонстрация)</label></p><p class="form-note">В прототипе контактные данные не отправляются и не сохраняются. Используйте тестовые данные.</p><button class="btn btn-primary" type="submit">Скачать статьи</button></form></div>
+            
+            <div class="tool-actions"><button class="btn-sm" id="resetBtn">Сделать заново</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="benefits-section">
+    <div class="wrap">
+      <div class="center"><h2>Знания уже есть у вашей команды. Помогите им не теряться</h2></div>
+      <div class="benefits">
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg></div><h3>Не нужно вручную искать повторы</h3><p>AI-генератор самостоятельно объединяет похожие обращения и показывает, какие проблемы встречаются чаще всего.</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/></svg></div><h3>Не тратьте время на оформление каждой статьи</h3><p>Система структурирует информацию и готовит черновики на основе уже накопленных решений.</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6M12 20V9M20 20V3"/></svg></div><h3>Сначала работайте с главным</h3><p>Приоритетный список помогает сосредоточиться на наиболее распространённых проблемах, а не тратить время на оформление единичных случаев.</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15"/></svg></div><h3>Не теряйте экспертный опыт</h3><p>Решения специалистов превращаются в материалы, которыми сможет пользоваться вся команда Service Desk.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sofia" id="platform">
+    <div class="wrap sofia-grid">
+      <div>
+        <div class="section-kicker">BPMSoft 2.0 · AI-driven low-code</div>
+        <h2>Это только один из сценариев применения ИИ в ITSM с BPMSoft 2.0.</h2>
+        <p class="section-lead">Платформа работает по принципу AI-driven low-code: чтобы создать или изменить ITSM-процесс, настроить инструмент для ИТ-службы или получить аналитику, достаточно описать задачу в чате. Вы можете использовать ИИ в закрытом контуре компании и при необходимости подключать внешние LLM-модели.</p>
+        <h3 class="capability-intro">Вы можете:</h3>
+        <div class="capability-grid">
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></div><div><h3>Создавать статьи для базы знаний</h3><p>ИИ находит похожие обращения и готовит по ним черновики статей.</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></div><div><h3>Настраивать ITSM-процессы с помощью вайб-кодинга</h3><p>Опишите задачу в чате, а ИИ поможет создать формы, карточки, правила и маршруты согласования для управления инцидентами, проблемами и изменениями.</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></div><div><h3>Получать аналитику по запросу в чате</h3><p>Спросите, сколько инцидентов было за месяц, какие проблемы повторяются чаще или как распределена нагрузка между специалистами. ИИ-ассистент подготовит ответ по данным системы.</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM12 6V2M9 11v2M15 11v2M9 16h6"/></svg></div><div><h3>Создавать своих ИИ-агентов</h3><p>Используйте готовых агентов или настройте собственных под задачи компании.</p></div></article>
+        </div>
+      </div>
+      <div class="lead-card">
+        <h3>Посмотрите, что ещё можно автоматизировать с помощью BPMSoft 2.0</h3>
+        <p>Оставьте заявку. Покажем возможности платформы на примере задач вашей ИТ-службы.</p>
+        <h4 class="form-section-label">Форма заявки:</h4>
+        <form id="leadForm"><p class="warning">Отправка заявок пока не подключена.</p>
+          <div class="form-grid">
+            <div class="form-field"><label for="name">Имя *</label><input id="name" name="name" required placeholder="Как к вам обращаться" /></div>
+            <div class="form-field"><label for="company">Компания *</label><input id="company" name="company" required placeholder="Название компании" /></div>
+            <div class="form-field full"><label for="role">Должность</label><input id="role" name="role" placeholder="Ваша должность" /></div>
+            <div class="form-field full"><label for="email">Корпоративная почта *</label><input id="email" name="email" type="email" required placeholder="name@company.ru" /></div>
+            <div class="form-field full"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 ___ ___-__-__" /></div>
+          </div>
+          <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных в соответствии с политикой конфиденциальности.</p>
+          <button class="btn btn-primary" type="submit">Обсудить автоматизацию с экспертом</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div role="status" class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), cdn='https://cdn.jsdelivr.net/npm/';
+const leadsURL=''; // HTTPS endpoint returning {accepted:true} after durable storage
+let mode='text', uploaded=[], articles=[], ticket=0, busy=false, unlocked=false;
+const statusMsg=m=>$('status').textContent=m;
+const fail=m=>{throw new Error(m)};
+const split=t=>t.replace(/\r\n?/g,'\n').trim().split(/\n\s*\n+|\n(?=(?:INC[- ]?\d+|Обращение\s*№?\s*\d+))/i).map(x=>x.trim()).filter(Boolean);
+const names={
+ 'Описание':['описание','описание проблемы','тема','обращение','описание обращения','инцидент','проблема','запрос','description','subject','issue','problem','summary'],
+ 'Решение':['решение','способ решения','solution','resolution','что сделано','устранение'],
+ 'Причина':['причина','причины','cause'],'Проверка':['проверка','проверка результата','результат','verification'],
+ 'Симптомы':['симптомы','симптом','symptoms'],'Тип':['тип','type','тип обращения']
+};
+const labels=Object.keys(names), canonical=s=>labels.find(k=>names[k].includes(s.trim().toLowerCase()));
+function table(rows){
+ rows=rows.filter(row=>row.some(Boolean));
+ if(!rows.length)return [];
+ const columns=rows[0],keys=columns.map(canonical), header=keys.includes('Описание')||keys.includes('Решение');
+ if(header)rows.shift();
+ return rows.map(row=>row.map((v,i)=>v?(header?(keys[i]||rowsHeader(i))+': ':i===0?'':'Сведения: ')+(header&&!keys[i]?(columns[i]||'')+' — ':'')+v:'').filter(Boolean).join('\n'));
+ function rowsHeader(i){return 'Сведения '+(i+1)}
+}
+const loadScript=src=>new Promise((resolve,reject)=>{
+ const el=document.createElement('script');el.src=cdn+src;el.onload=resolve;el.onerror=()=>reject(Error('Модуль чтения недоступен. Проверьте подключение к интернету.'));document.head.append(el)
+});
+async function parseFile(f){
+ if(!f.size)fail('Файл пуст.');
+ if(f.size>10485760)fail('Размер файла превышает 10 МБ.');
+ const ext=f.name.split('.').pop().toLowerCase(),buf=await f.arrayBuffer();
+ if(ext==='xlsx'){
+ if(new DataView(buf).getUint32(0)!==0x504b0304)fail('Некорректный XLSX.');
+ if(!window.ExcelJS)await loadScript('exceljs@4.4.0/dist/exceljs.min.js');
+ const wb=new ExcelJS.Workbook();await wb.xlsx.load(buf);
+ return wb.worksheets.flatMap(sheet=>{
+ const rows=[];sheet.eachRow(row=>{
+ const cells=[];row.eachCell((c,i)=>cells[i-1]=c.text.trim());rows.push(cells);
+ });return table(rows)
+ })
+ }
+ if(ext==='pdf'){
+ const url=cdn+'pdfjs-dist@4.10.38/build/pdf';
+ const lib=await import(url+'.min.mjs');lib.GlobalWorkerOptions.workerSrc=url+'.worker.min.mjs';
+ const task=lib.getDocument({data:buf,isEvalSupported:false});
+ try{
+ const doc=await task.promise,pages=[];
+ for(let n=1;n<=doc.numPages;n++){
+ const page=await doc.getPage(n),content=await page.getTextContent();
+ let t='',y;
+ for(const item of content.items){
+ if(!item.str)continue;
+ const py=item.transform[5],h=item.height||12;
+ if(y!==undefined&&Math.abs(py-y)>h*.6)t+=Math.abs(py-y)>h*1.8?'\n\n':'\n';
+ t+=item.str+' ';y=py
+ }
+ if(!t.trim())fail('Страница '+n+' без текста. Выполните распознавание PDF.');
+ pages.push(t)
+ }
+ return split(pages.join('\n\n'))
+ }finally{await task.destroy()}
+ }
+ if(!['txt','csv'].includes(ext))fail('Выберите XLSX, CSV, TXT или PDF.');
+ const t=new TextDecoder('utf-8',{fatal:true}).decode(buf);
+ if(/[\x00-\x08\x0e-\x1f]|^%PDF|^PK\x03/.test(t))fail('Ожидается текст UTF-8.');
+ if(ext==='txt')return split(t);
+ if(!window.Papa)await loadScript('papaparse@5.5.3/papaparse.min.js');
+ const data=Papa.parse(t,{skipEmptyLines:'greedy',delimitersToGuess:[';',',','\t']});
+ if(data.errors.some(e=>e.code!=='UndetectableDelimiter')||data.data.some(r=>r.length!==data.data[0].length))fail('Проверьте кавычки и количество столбцов CSV.');
+ return table(data.data.map(r=>r.map(v=>v.trim())))
+}
+function validate(rows){
+ if(!rows.length||rows.some(r=>!/\p{L}/u.test(r)))fail('Нет описания обращения. Добавьте текст.');
+ if(rows.length>1000||rows.join('').length>500000)fail('Разделите данные на части до 1000 обращений и 500 000 символов.');
+ return rows
+}
+function analyze(raw){
+ const fields={},parts=raw.split(new RegExp('(?:^|\\s)('+Object.values(names).flat().join('|')+'|сведения(?: \\d+)?)\\s*[:：]\\s*','i'));
+ let desc=parts.shift().trim();
+ for(let i=0;i<parts.length;i+=2){
+ const k=canonical(parts[i])||'Прочее';
+ fields[k]=[fields[k],parts[i+1].trim()].filter(Boolean).join('; ')
+ }
+ desc=[desc,fields.Описание].filter(Boolean).join(' ').replace(/^(?:INC[- ]?\d+|Обращение\s*№?\s*\d+)[.:\s-]*/i,'')||fields.Симптомы;
+ if(!desc||!/[\p{L}]/u.test(desc))fail('Проверьте описание в каждой записи.');
+ let solution=fields.Решение||'';
+ if(/^(?:без решения|не найдено|в работе|нет|не (?:указано|найдено|известно|предоставлено|решено)|отсутствует|неизвестно|нет решения|n\/a|[-—])[\s.!]*$/i.test(solution))solution='';
+ const norm=desc.toLowerCase().replace(/ё/g,'е').replace(/[.,!?]+$/,'').replace(/\s+/g,' ');
+ const type=fields.Тип||(/^(прошу|нужно|запрос|предоставить|выдать|установить|создать|настроить)/.test(norm)?'Запрос на обслуживание':/повторя|регулярн|систематич|массов/.test(norm)?'Проблема':'Инцидент');
+ let key=norm;
+ if(/vpn|впн/.test(norm)&&/парол/.test(norm)&&/смен|обновлен|изменен/.test(norm)&&/не удается подключ|не подключ|перестал подключ|не могу подключ|ошибка авторизац/.test(norm)&&!/\d|сертифик|тайм|скорост|dns|сетев/.test(norm))key='vpn:password:connection';
+ return {raw,desc,type,solution,fields,key:JSON.stringify([type,key,fields.Причина,fields.Симптомы])}
+}
+function build(rows){
+ const groups=new Map();
+ for(const r of rows.map(analyze)){
+ if(!groups.has(r.key))groups.set(r.key,[]);
+ groups.get(r.key).push(r)
+ }
+ return Array.from(groups.values(),g=>{
+ const unique=arr=>[...new Set(arr.filter(Boolean))];
+ const values=k=>unique(g.map(x=>x.fields[k])).join('\n');
+ const solutions=unique(g.map(x=>x.solution));
+ const {desc,type}=g[0],title=desc.length>90?desc.slice(0,87)+'…':desc;
+ const steps=solutions.map((v,i)=>(solutions.length>1?'Вариант '+(i+1)+'\n':'')+v.split(/;\s*|\n+/).filter(Boolean).map((s,j)=>(j+1)+'. '+s).join('\n')).join('\n\n');
+ const body=['# '+title,type,'Описание проблемы\n'+desc,'Известные симптомы\n'+(values('Симптомы')||unique(g.map(x=>x.desc)).join('\n')),values('Причина')&&'Причины\n'+values('Причина'),'Решение\n'+(steps||'Черновик. Уточните действия для устранения проблемы и способ проверки, если он неизвестен.'),values('Проверка')&&'Проверка результата\n'+values('Проверка'),'Дополнительные сведения · исходные обращения\n'+g.map(x=>x.raw).join('\n\n')].filter(Boolean).join('\n\n');
+ return {title,type,desc,body,count:g.length,draft:!steps}
+ }).sort((a,b)=>b.count-a.count)
+}
+function reset(){
+ $('resultSection').hidden=$('copyAll').hidden=$('downloadGate').hidden=true;
+ $('downloadForm').reset();$('openDownload').hidden=false;unlocked=false;articles=[];$('articleList').replaceChildren();statusMsg('')
+}
+function clearUpload(){
+ ticket++;uploaded=[];busy=false;$('fileInput').value='';$('fileLabel').textContent='Перетащите файл сюда или выберите на компьютере';$('generateBtn').disabled=false;reset()
+}
+async function receive(f){
+ if(!f)return;
+ clearUpload();const id=ticket;busy=true;$('generateBtn').disabled=true;statusMsg('Читаем файл…');
+ try{
+ const rows=validate(await parseFile(f));if(id!==ticket)return;
+ uploaded=rows;$('fileLabel').textContent=f.name+' · Заменить файл';statusMsg('Обращений в файле — '+rows.length);
+ }catch(e){if(id===ticket)statusMsg(e instanceof Error&&/^[А-ЯЁ]/.test(e.message)?e.message:'Не удалось прочитать файл. Проверьте формат, кодировку UTF-8 и отсутствие защиты.')}
+ finally{if(id===ticket){busy=false;$('generateBtn').disabled=false}}
+}
+for(const btn of document.querySelectorAll('.tab')){
+ btn.setAttribute('aria-pressed',btn.dataset.tab===mode);
+ btn.onclick=()=>{
+ mode=btn.dataset.tab;reset();
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('active',t===btn);t.setAttribute('aria-pressed',t===btn)});
+ $('textPanel').hidden=mode!=='text';$('filePanel').style.display=mode==='text'?'none':'block'
+ }
+}
+$('sourceText').oninput=e=>{reset();$('charCount').textContent=e.target.value.length+' символов'};
+$('fileInput').onchange=e=>{receive(e.target.files[0]);e.target.value=''};
+$('clearFile').onclick=clearUpload;
+const zone=$('dropZone');
+zone.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('fileInput').click()}};
+zone.ondragover=e=>{e.preventDefault();zone.classList.add('drag')};
+zone.ondragleave=()=>zone.classList.remove('drag');
+zone.ondrop=e=>{e.preventDefault();zone.ondragleave();receive(e.dataTransfer.files[0])};
+$('termsLink').onclick=e=>{e.preventDefault();$('terms').showModal()};
+const add=(el,tag,t,cls='')=>{const node=document.createElement(tag);node.textContent=t;node.className=cls;el.append(node);return node};
+function render(){
+ const list=$('articleList');list.replaceChildren();$('previous').hidden=$('next').hidden=articles.length<2;
+ for(const a of articles){
+ const card=add(list,'article','');
+ add(card,'small',a.type+' · '+a.count+' обращ. '+(a.draft?'· Черновик':''));
+ add(card,'h3',a.title);
+ if(unlocked){add(card,'pre',a.body).tabIndex=0;add(card,'button','Скопировать статью','btn-sm').onclick=()=>copy(a.body)}
+ else{
+ add(card,'p',a.draft?'Решение не указано. Требуется уточнение.':a.body.split('Известные симптомы\n')[1].slice(0,95)+'…');
+ add(card,'p',a.body.slice(-140),'locked').setAttribute('aria-hidden',true)
+ }
+ }
+}
+$('generateBtn').onclick=async()=>{
+ if(busy)return;
+ reset();statusMsg('Обрабатываем обращения…');$('generateBtn').disabled=true;
+ await new Promise(resolve=>setTimeout(resolve,150));
+ try{
+ const rows=validate(mode==='text'?split($('sourceText').value):uploaded);
+ articles=build(rows);
+ const grid=$('statGrid');grid.replaceChildren();
+ ['Всего обработано','Найдено повторений','Подготовлено статей'].forEach((label,i)=>{
+ const el=add(grid,'div','');add(el,'b',[rows.length,rows.length-articles.length,articles.length][i]);add(el,'span',label)
+ });
+ render();$('resultSection').hidden=false;statusMsg('Локальный анализ завершён. Проверьте материалы перед использованием.');
+ $('articleList').focus({preventScroll:true});$('resultSection').scrollIntoView()
+ }catch(e){statusMsg(e.message)}
+ finally{$('generateBtn').disabled=busy}
+};
+$('resetBtn').onclick=()=>{clearUpload();$('sourceText').value='';$('sourceText').oninput({target:$('sourceText')});(mode==='file'?zone:$('sourceText')).focus()};
+$('openDownload').onclick=()=>{$('downloadGate').hidden=false;$('dlName').focus();$('downloadGate').scrollIntoView({block:'center'})};
+const full=()=>articles.map(a=>a.body).join('\n\n-----\n\n');
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);$('toast').textContent='Скопировано в буфер обмена'}catch{$('toast').textContent='Выделите и скопируйте текст вручную'}
+ setTimeout(()=>$('toast').textContent='',2500)
+}
+$('copyAll').onclick=()=>copy(full());
+function download(){
+ unlocked=true;render();$('copyAll').hidden=false;
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',full()],{type:'text/plain;charset=utf-8'}));link.download='BPMSoft-articles.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+for(const form of [$('downloadForm'),$('leadForm')]){
+ const gate=form.id==='downloadForm',out=add(form,'output','');
+ for(const input of form.querySelectorAll('input[required]:not([type=checkbox])'))input.pattern=input.type==='email'?'[^\\s@]+@[^\\s@]+\\.[^\\s@.]{2,}':'.*\\S.*';
+ form.onreset=()=>out.textContent='';
+ form.onsubmit=async e=>{
+ e.preventDefault();
+ if(!leadsURL){
+ out.textContent=gate?'Контакты не отправлены. Файл сформирован локально.':'Отправка не подключена. Данные не переданы.';
+ if(gate)download();return
+ }
+ const button=form.querySelector('button'),snapshot=articles;button.disabled=true;
+ try{
+ const data=Object.fromEntries(Array.from(form.querySelectorAll('input'),i=>[i.id||'consent',i.type==='checkbox'?i.checked:i.value.trim()]));
+ const r=await fetch(leadsURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({form:form.id,data})});
+ if(!r.ok||(await r.json()).accepted!==true)throw Error();
+ out.textContent='Данные приняты.';if(gate&&articles===snapshot)download()
+ }catch{out.textContent='Отправка не подтверждена. Попробуйте ещё раз.'}
+ finally{button.disabled=false}
+ }
+}
+for(const [id,direction] of [['previous',-1],['next',1]]){
+ $(id).onclick=()=>{const l=$('articleList');l.scrollBy({left:direction*(l.firstElementChild.offsetWidth+18)})}
+}
+
+</script></body></html>
