@@ -164,6 +164,41 @@ textarea{min-height:220px}
 .article-list-label button{padding:0;width:44px;flex:none}
 .article-list-label button:first-child{margin-left:auto}
 .locked{max-height:68px;overflow:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+.security-icon,.step-num svg,.hero-actions svg{flex:none}
+.security-panel>div:last-child{flex:1}
+.art{height:auto;aspect-ratio:610/510}
+.art svg{width:24px}
+.hero-grid>div{width:100%}
+.hero-grid h1{font-size:clamp(42px,4.85vw,69px)}
+.hero-actions a{white-space:normal}
+.hero-meta,.nav-links,.tabs{overflow-wrap:normal}
+.form-field input,textarea{font-size:16px}
+#fileLabel,.article-list article,pre{overflow-wrap:anywhere}
+@media(max-width:960px){
+.hero-grid h1{font-size:clamp(32px,9.95vw,62px)}
+.hero-grid>div{max-width:620px}
+.hero-grid{justify-items:center}
+.nav{display:grid;grid-template-columns:1fr auto;gap:14px 8px}
+.nav-links{grid-column:1/-1}
+.nav-cta{justify-self:end}
+}
+@media(max-width:540px){
+.nav-links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;line-height:1.28}
+.nav-links a{display:grid;align-items:center;min-height:36px;text-wrap:balance}
+.nav{padding:12px 0 8px;row-gap:10px}
+.nav-cta{max-width:46vw;font-size:clamp(12px,3.2vw,14px);padding:6px 10px}
+.brand-mark{width:34px;height:34px;font-size:22px}
+.brand{font-size:18px}
+.hero-grid h1{font-size:9.95vw}
+.hero-meta{display:grid;grid-template-columns:auto 1fr;font-size:13px;gap:6px 12px}
+.meta-item:last-child{grid-column:1/-1}
+.step{padding-left:18px}
+.stat-grid{gap:4px;font-size:clamp(11px,3vw,13px)}
+.stat-grid span{overflow-wrap:anywhere}
+.lead-card .btn{padding-inline:12px}
+}
 </style>
 </head>
 <body>
