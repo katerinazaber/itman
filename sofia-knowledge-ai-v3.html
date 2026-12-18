@@ -74,10 +74,10 @@ p,li,.field-hint,small{color:var(--muted)}
 .brand-mark{flex:none}
 .tool-body{padding:4%}
 .warning,#status:not(:empty),form output:not(:empty){display:block;background:#fff2e8;color:#843702;padding:14px 18px;border-radius:12px;margin:18px 0;font-size:15px}
-.security-panel{align-items:start;padding:22px;background:#f5f7fb;border-radius:16px;font-size:14px}
+.security-panel{margin-top:20px;align-items:start;padding:22px;background:#f5f7fb;border-radius:16px;font-size:14px}
 .security-icon,.file-symbol{color:var(--orange)}
 .security-panel p{margin-top:5px;font-size:14px!important}
-.security-panel hr+p{font-weight:bold;color:var(--ink)}
+.security-panel strong+p{font-weight:bold;color:var(--ink)}
 .tabs{margin:28px 0 18px;border-bottom:1px solid var(--line)}
 .tab{padding:13px 6px;font-weight:bold;border-bottom:3px solid transparent}
 .active{color:#c14908;border-color:var(--orange)}
@@ -160,8 +160,8 @@ textarea{min-height:220px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero-actions svg{width:20px}
-.article-list-label{display:flex;align-items:center;gap:8px}
-.article-list-label button{padding:0;width:44px;flex:none}
+.article-list-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.article-list-label button{padding:0;width:68px;flex:none}
 .article-list-label button:first-child{margin-left:auto}
 .locked{max-height:68px;overflow:hidden}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -171,13 +171,13 @@ body{overflow-wrap:break-word}
 .art{height:auto;aspect-ratio:610/510}
 .art svg{width:24px}
 .hero-grid>div{width:100%}
-.hero-grid h1{font-size:clamp(42px,4.85vw,69px)}
+.hero-grid h1{font-size:clamp(38px,4.25vw,60px)}
 .hero-actions a{white-space:normal}
 .hero-meta,.nav-links,.tabs{overflow-wrap:normal}
 .form-field input,textarea{font-size:16px}
 #fileLabel,.article-list article,pre{overflow-wrap:anywhere}
 @media(max-width:960px){
-.hero-grid h1{font-size:clamp(32px,9.95vw,62px)}
+.hero-grid h1{font-size:clamp(30px,9vw,54px)}
 .hero-grid>div{max-width:620px}
 .hero-grid{justify-items:center}
 .nav{display:grid;grid-template-columns:1fr auto;gap:14px 8px}
@@ -191,7 +191,7 @@ body{overflow-wrap:break-word}
 .nav-cta{max-width:46vw;font-size:clamp(12px,3.2vw,14px);padding:6px 10px}
 .brand-mark{width:34px;height:34px;font-size:22px}
 .brand{font-size:18px}
-.hero-grid h1{font-size:9.95vw}
+.hero-grid h1{font-size:9vw}
 .hero-meta{display:grid;grid-template-columns:auto 1fr;font-size:13px;gap:6px 12px}
 .meta-item:last-child{grid-column:1/-1}
 .step{padding-left:18px}
@@ -199,6 +199,15 @@ body{overflow-wrap:break-word}
 .stat-grid span{overflow-wrap:anywhere}
 .lead-card .btn{padding-inline:12px}
 }
+
+.hosting{margin-top:8px;font-size:14px;line-height:1.5;color:#dce1ed;font-weight:400;text-wrap:pretty}
+.hosting strong{font-weight:500;color:#ffb27e}
+.generate-actions{display:grid;justify-items:center;gap:14px;margin:26px 0 12px;text-align:center}
+#generateBtn{width:min(100%,340px);min-height:62px;font-size:19px}
+#generateBtn:disabled{opacity:.65;cursor:progress}
+.consent{text-align:center;font-size:14px;line-height:1.55;text-wrap:balance}
+#termsLink{text-underline-offset:3px}
+@media(max-width:540px){.hero-meta{display:flex;flex-wrap:wrap}.tool-head{padding:18px}.hosting{font-size:13px}.article-list-label{font-size:14px}.article-list-label button{width:56px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -215,9 +224,9 @@ body{overflow-wrap:break-word}
       <div>
         <div class="eyebrow">Бесплатный AI-генератор для ITSM и Service Desk</div>
         <h1>Из обращений —<br><span>в готовые статьи</span><br>для базы знаний<br><span class="hero-time">за 5 секунд</span></h1>
-        <p class="hero-lead">Добавьте описания инцидентов, обращений вместе с решениями или загрузите файл. Не нужно вручную разбирать запросы, искать повторы и оформлять инструкции с нуля. AI-генератор BPMSoft ITSM сгруппирует похожие случаи и подготовит статьи для вашей базы знаний.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#tool">Сгенерировать статьи <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17 17 3M5 3h12v12"/></svg></a><a class="btn-ghost" href="#how">Как это работает ↓</a></div>
-        <div class="hero-meta"><span class="meta-item">Бесплатно</span><span class="meta-item">Без регистрации</span><span class="meta-item">Обработка данных на территории РФ*</span></div><small class="notice">* Для планируемого сервиса. В этой версии обработка локальная, без LLM.</small>
+        <p class="hero-lead">Добавьте описания инцидентов, обращений вместе с решениями или загрузите файл. Не нужно вручную разбирать запросы, искать повторы и оформлять инструкции с нуля. AI-генератор BPMSoft ITSM сгруппирует похожие случаи и подготовит статьи для вашей базы знаний</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#tool">Сгенерировать статьи</a><a class="btn-ghost" href="#how">Как это работает</a></div>
+        <div class="hero-meta"><span class="meta-item">Бесплатно</span><span class="meta-item">Без регистрации</span><span class="meta-item">Обработка данных на территории РФ (в планах)</span></div>
       </div>
       <svg class="art" role="img" aria-label="Три обращения Service Desk объединяются в статью базы знаний" viewBox="0 0 610 510" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -244,9 +253,9 @@ body{overflow-wrap:break-word}
     <div class="wrap">
       <div class="center"><h2>Сохраните опыт команды за 3 шага</h2><p class="section-lead">Опыт вашей команды часто теряется в потоке обращений. AI-генератор найдёт повторяющиеся проблемы, решения, объединит похожие случаи и подготовит статьи для базы знаний без рутины</p></div>
       <div class="steps">
-        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg>01</div><h3>Добавьте обращения</h3><p>Вставьте описания инцидентов, проблем и запросов с решениями или загрузите файл в формате XLSX, CSV, TXT или PDF.</p></article>
-        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h6v6H3zM15 14h6v6h-6zM9 7h8v4M15 17H7v-4"/></svg>02</div><h3>Запустите генерацию</h3><p>AI-генератор разделит обращения по типам, найдёт похожие и объединит их.</p></article>
-        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM8 9h8M8 13h8M8 17h5"/></svg>03</div><h3>Получите готовые статьи</h3><p class="step-copy-highlight">Посмотрите результаты анализа, оставьте контактные данные и скачайте материалы для своей базы знаний.</p></article>
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg>01</div><h3>Добавьте обращения</h3><p>Вставьте описания инцидентов, проблем и запросов с решениями или загрузите файл в формате XLSX, CSV, TXT или PDF</p></article>
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h6v6H3zM15 14h6v6h-6zM9 7h8v4M15 17H7v-4"/></svg>02</div><h3>Запустите генерацию</h3><p>AI-генератор разделит обращения по типам, найдёт похожие и объединит их</p></article>
+        <article class="step"><div class="step-num"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l4 4v16H5zM8 9h8M8 13h8M8 17h5"/></svg>03</div><h3>Получите готовые статьи</h3><p class="step-copy-highlight">Посмотрите результаты анализа, оставьте контактные данные и скачайте материалы для своей базы знаний</p></article>
       </div>
     </div>
   </section>
@@ -257,17 +266,17 @@ body{overflow-wrap:break-word}
       <div class="case-flow">
         <div class="case-box">
           <div class="case-list">
-            <div class="case-item"><b>01</b>Не удаётся подключиться к VPN после смены пароля. Решение: Обновить сохранённые учётные данные.</div>
-            <div class="case-item"><b>02</b>После обновления пароля VPN перестал подключаться. Решение: Повторно авторизоваться с новым паролем.</div>
-            <div class="case-item"><b>03</b>Ошибка авторизации при подключении к VPN. Решение: Удалить сохранённый пароль и ввести актуальный.</div>
-            <div class="case-item"><b>04</b>Сотрудник не может войти в корпоративную сеть через VPN. Решение: Обновить данные авторизации в VPN-клиенте.</div>
+            <div class="case-item"><b>01</b>Не удаётся подключиться к VPN после смены пароля. Решение: Обновить сохранённые учётные данные</div>
+            <div class="case-item"><b>02</b>После обновления пароля VPN перестал подключаться. Решение: Повторно авторизоваться с новым паролем</div>
+            <div class="case-item"><b>03</b>Ошибка авторизации при подключении к VPN. Решение: Удалить сохранённый пароль и ввести актуальный</div>
+            <div class="case-item"><b>04</b>Сотрудник не может войти в корпоративную сеть через VPN. Решение: Обновить данные авторизации в VPN-клиенте</div>
           </div>
         </div>
         <div class="case-arrow">→</div>
         <div class="case-box">
           <div class="group-result">
             <small>Результат:</small>
-            <strong>1 статья с описанием проблемы, известными симптомами и способами решения</strong><h3>Как восстановить доступ к VPN</h3><b>Симптомы</b><p>VPN не подключается или сообщает об ошибке авторизации после смены пароля.</p><b>Решение</b><ol><li>Удалите сохранённый пароль в VPN-клиенте.</li><li>Введите актуальный пароль.</li><li>Повторно авторизуйтесь.</li></ol>
+            <strong>1 статья с описанием проблемы, известными симптомами и способами решения</strong><h3>Как восстановить доступ к VPN</h3><b>Симптомы</b><p>VPN не подключается или сообщает об ошибке авторизации после смены пароля</p><b>Решение</b><ol><li>Удалите сохранённый пароль в VPN-клиенте</li><li>Введите актуальный пароль</li><li>Повторно авторизуйтесь</li></ol>
           </div>
         </div>
       </div>
@@ -276,31 +285,31 @@ body{overflow-wrap:break-word}
 
   <section class="tool-section" id="tool">
     <div class="wrap">
-      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Добавьте обращения и найденные решения в виде текста или файла.</p></div>
+      <div class="center"><h2>Давайте пополним вашу базу знаний</h2><p class="section-lead">Добавьте обращения и найденные решения в виде текста или файла</p></div>
       <div class="tool-shell">
-        <div class="tool-head"><div class="tool-brand"><div class="brand-mark">✦</div><span>AI-генератор статей базы знаний</span></div></div>
+        <div class="tool-head"><div class="tool-brand"><span>AI-генератор статей базы знаний</span></div><div class="hosting"><strong>Планируемые условия размещения</strong><br>AI-генератор размещён на защищённом облачном сервере ООО «БПМСофт». <b>Данные обрабатываются на территории РФ и не передаются за её пределы.</b></div></div>
         <div class="tool-body">
-          <div class="tool-intro"><div><h3>Исходные обращения</h3><p>Добавьте одно или несколько описаний обращений и способов их решения.</p></div></div>
-          <p class="warning">Демонстрационный режим. Обращения обрабатываются в браузере по правилам, без ИИ. Сведения о сервере и территории обработки ниже относятся к планируемому сервису и требуют подтверждения.</p><div class="security-panel"><div class="security-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg></div><div><strong>Безопасность данных</strong><p>AI-генератор размещён на защищённом облачном сервере ООО «БПМСофт». <b>Данные обрабатываются на территории РФ и не передаются за её пределы.</b></p><hr style="border:0;border-top:1px solid #e4e9f1;margin:14px 0"><p>Не загружайте конфиденциальную информацию, пароли, персональные и иные чувствительные данные. Не допускается загружать информацию, запрещённую законодательством РФ.</p><p style="margin-top:12px;font-size:11px">Пользователь самостоятельно определяет содержание загружаемых данных. ИИ может допускать ошибки. ООО «БПМСофт» не несёт ответственности за сгенерированные материалы и решения, принятые на их основе.</p></div></div>
+          <div class="tool-intro"><div><h3>Исходные обращения</h3><p>Добавьте одно или несколько описаний обращений и способов их решения</p></div></div>
+          <div class="security-panel"><div class="security-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg></div><div><strong>Безопасность данных</strong><p>Не загружайте конфиденциальную информацию, пароли, персональные и иные чувствительные данные. Не допускается загружать информацию, запрещённую законодательством РФ.</p><p style="margin-top:12px;font-size:11px">Пользователь самостоятельно определяет содержание загружаемых данных. ИИ может допускать ошибки. ООО «БПМСофт» не несёт ответственности за сгенерированные материалы и решения, принятые на их основе.</p></div></div>
           <div class="tabs"><button class="tab active" data-tab="text">Вставить текст</button><button class="tab" data-tab="file">Загрузить файл</button></div>
           <div id="textPanel" class="input-panel">
             <div class="textarea-wrap"><textarea aria-label="Исходные обращения" maxlength="500000" id="sourceText" placeholder="Добавьте обращения, разделяя их пустой строкой..."></textarea><div class="field-hint"><span>Разделяйте обращения пустой строкой</span><span id="charCount">0 символов</span></div></div>
-            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей.</p><ul class="add-list"><li>Инциденты с решениями.</li><li>Инциденты без решения.</li><li>Повторяющиеся проблемы.</li><li>Запросы пользователей.</li><li>Описания способов устранения проблем.</li></ul><p class="source-quality-note">Чем подробнее вы опишете проблему и найденные решения, тем содержательнее будут статьи. Если решение не указано, AI-генератор подготовит черновик, который нужно будет дополнить.</p></aside>
+            <aside class="side-help"><h4>Что можно добавить?</h4><p>Подойдут описания проблем, известные решения и запросы пользователей</p><ul class="add-list"><li>Инциденты с решениями</li><li>Инциденты без решения</li><li>Повторяющиеся проблемы</li><li>Запросы пользователей</li><li>Описания способов устранения проблем</li></ul><p class="source-quality-note">Чем подробнее вы опишете проблему и найденные решения, тем содержательнее будут статьи</p></aside>
           </div>
           <div id="filePanel" style="display:none">
             <label tabindex="0" role="button" class="file-drop" id="dropZone" for="fileInput"><div><div class="file-symbol"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v5h16v-5M12 16V3m-6 6 6-6 6 6"/></svg></div><strong id="fileLabel">Перетащите файл сюда или выберите на компьютере</strong><span>Поддерживаются XLSX, CSV, TXT и PDF · до 10 МБ</span><input id="fileInput" type="file" accept=".txt,.csv,.pdf,.xlsx" /></div></label>
-            <p>В таблице укажите заголовки «Описание» и «Решение». Для TXT и CSV используйте UTF-8. PDF должен содержать текст.</p><div class="field-hint"><span id="fileMeta">Файл будет прочитан в браузере и не отправится на сервер в этом прототипе.</span><span><button class="btn-sm" id="clearFile" type="button">Очистить</button></span></div>
+            <p>В таблице укажите заголовки «Описание» и «Решение». Для TXT и CSV используйте UTF-8. PDF должен содержать текст</p><div class="field-hint"><span id="fileMeta">Файл будет прочитан в браузере и не отправится на сервер в этом прототипе</span><span><button class="btn-sm" id="clearFile" type="button">Очистить</button></span></div>
           </div>
           
-          <div class="tool-actions"><small>Поддерживаемые форматы: XLSX, CSV, TXT и PDF.</small><button class="btn btn-primary" id="generateBtn">Создать статьи <span>✦</span></button></div>
-          <div role="status" id="status"></div><p style="text-align:center;font-size:12px;color:var(--muted)">Нажимая «Создать статьи», вы соглашаетесь с <a href="#terms" id="termsLink">условиями использования AI-генератора</a>.</p>
+          <div class="generate-actions"><small>Поддерживаемые форматы: XLSX, CSV, TXT и PDF</small><button class="btn btn-primary" id="generateBtn">Создать статьи</button></div>
+          <p class="consent">Нажимая «Создать статьи», вы соглашаетесь с <a href="#terms" id="termsLink">условиями использования AI-генератора</a></p><div role="status" id="status"></div>
 <dialog id="terms" style="max-width:min(680px,90vw);border:1px solid #e4e9f1;border-radius:16px;padding:24px;color:var(--ink)"><h3>Условия использования AI-генератора</h3><p>Загружая информацию / файл в AI-генератор статей базы знаний, пользователь соглашается со следующими условиями:</p><ul><li>пользователю предоставляется удаленный доступ к AI-генератору, что не предоставляет пользователю каких-либо прав на использование ПО BPMSoft (не является лицензией);</li><li>пользователь вправе копировать статью, созданную AI-генератором, для её использования исключительно в некоммерческих целях, для ведения собственной деятельности;</li><li>статья, созданная AI-генератором, может содержать неточности. ООО «БПМСофт» не отвечает за содержание ответов AI-генератора, за решения, принятые пользователем на их основе;</li><li>пользователь самостоятельно определяет содержание загружаемой информации / файлов;</li><li>пользователь подтверждает, что ознакомлен с тем, что:<p>А) не рекомендовано загружать в AI-генератор конфиденциальную информацию, а также любые персональные данные;</p><p>Б) запрещено загружать в AI-генератор любую информацию, запрещенную законодательством Российской Федерации.</p></li></ul><form method="dialog"><button class="btn-sm primary">Закрыть</button></form></dialog>
 <div hidden class="result-section" id="resultSection">
-            <div class="result-heading"><div><h3>Ваши статьи готовы!</h3><p id="resultCount">AI-генератор проанализировал обращения, нашёл повторяющиеся темы и подготовил материалы для базы знаний.</p></div><button class="btn-sm primary" id="copyAll" hidden>Скопировать статьи</button></div>
+            <div class="result-heading"><div><h3>Ваши статьи готовы!</h3><p id="resultCount">AI-генератор проанализировал обращения, нашёл повторяющиеся темы и подготовил материалы для базы знаний</p></div><button class="btn-sm primary" id="copyAll" hidden>Скопировать статьи</button></div>
             <h4 class="summary-label">Сводка анализа:</h4>
             <div class="stat-grid" id="statGrid"></div>
-            <h4 class="article-list-label">Ваш список статей<button id="previous" class="btn-sm" aria-label="Предыдущая статья">←</button><button id="next" class="btn-sm" aria-label="Следующая статья">→</button></h4>
-            <div tabindex="0" aria-label="Ваш список статей" class="article-list" id="articleList"></div><button class="btn btn-primary" id="openDownload" style="margin-top:20px">Скачать статьи</button><div class="lead-card" hidden id="downloadGate" style="margin-top:20px;border:1px solid var(--line);box-shadow:none"><h3>Заберите готовые статьи для вашей базы знаний</h3><p>Заполните короткую форму, чтобы скачать все подготовленные материалы.</p><form id="downloadForm"><div class="form-grid"><div class="form-field"><label for="dlName">Имя *</label><input id="dlName" required autocomplete="given-name"></div><div class="form-field"><label for="dlCompany">Компания *</label><input id="dlCompany" required autocomplete="organization"></div><div class="form-field full"><label for="dlEmail">Корпоративная почта *</label><input id="dlEmail" type="email" required autocomplete="email"></div><div class="form-field full"><label for="dlRole">Должность</label><input id="dlRole" autocomplete="organization-title"></div></div><div class="form-field"><label for="dlPhone">Телефон</label><input id="dlPhone" type="tel" autocomplete="tel"></div><p class="form-note"><label><input type="checkbox" required> Согласие на обработку персональных данных (демонстрация)</label></p><p class="form-note">В прототипе контактные данные не отправляются и не сохраняются. Используйте тестовые данные.</p><button class="btn btn-primary" type="submit">Скачать статьи</button></form></div>
+            <h4 class="article-list-label">Ваш список статей<button id="previous" class="btn-sm" aria-label="Предыдущая статья">Назад</button><button id="next" class="btn-sm" aria-label="Следующая статья">Далее</button></h4>
+            <div tabindex="0" aria-label="Ваш список статей" class="article-list" id="articleList"></div><button class="btn btn-primary" id="openDownload" style="margin-top:20px">Скачать статьи</button><div class="lead-card" hidden id="downloadGate" style="margin-top:20px;border:1px solid var(--line);box-shadow:none"><h3>Заберите готовые статьи для вашей базы знаний</h3><p>Заполните короткую форму, чтобы скачать все подготовленные материалы</p><form id="downloadForm"><div class="form-grid"><div class="form-field"><label for="dlName">Имя *</label><input id="dlName" required autocomplete="given-name"></div><div class="form-field"><label for="dlCompany">Компания *</label><input id="dlCompany" required autocomplete="organization"></div><div class="form-field full"><label for="dlEmail">Корпоративная почта *</label><input id="dlEmail" type="email" required autocomplete="email"></div><div class="form-field full"><label for="dlRole">Должность</label><input id="dlRole" autocomplete="organization-title"></div></div><div class="form-field"><label for="dlPhone">Телефон</label><input id="dlPhone" type="tel" autocomplete="tel"></div><p class="form-note"><label><input type="checkbox" required> Согласие на обработку персональных данных (демонстрация)</label></p><p class="form-note">В прототипе контактные данные не отправляются и не сохраняются. Используйте тестовые данные</p><button class="btn btn-primary" type="submit">Скачать статьи</button></form></div>
             
             <div class="tool-actions"><button class="btn-sm" id="resetBtn">Сделать заново</button></div>
           </div>
@@ -314,10 +323,10 @@ body{overflow-wrap:break-word}
     <div class="wrap">
       <div class="center"><h2>Знания уже есть у вашей команды. Помогите им не теряться</h2></div>
       <div class="benefits">
-        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg></div><h3>Не нужно вручную искать повторы</h3><p>AI-генератор самостоятельно объединяет похожие обращения и показывает, какие проблемы встречаются чаще всего.</p></article>
-        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/></svg></div><h3>Не тратьте время на оформление каждой статьи</h3><p>Система структурирует информацию и готовит черновики на основе уже накопленных решений.</p></article>
-        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6M12 20V9M20 20V3"/></svg></div><h3>Сначала работайте с главным</h3><p>Приоритетный список помогает сосредоточиться на наиболее распространённых проблемах, а не тратить время на оформление единичных случаев.</p></article>
-        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15"/></svg></div><h3>Не теряйте экспертный опыт</h3><p>Решения специалистов превращаются в материалы, которыми сможет пользоваться вся команда Service Desk.</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></svg></div><h3>Не нужно вручную искать повторы</h3><p>AI-генератор самостоятельно объединяет похожие обращения и показывает, какие проблемы встречаются чаще всего</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/></svg></div><h3>Не тратьте время на оформление каждой статьи</h3><p>Система структурирует информацию и готовит черновики на основе уже накопленных решений</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20v-6M12 20V9M20 20V3"/></svg></div><h3>Сначала работайте с главным</h3><p>Приоритетный список помогает сосредоточиться на наиболее распространённых проблемах, а не тратить время на оформление единичных случаев</p></article>
+        <article class="benefit"><div class="benefit-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15"/></svg></div><h3>Не теряйте экспертный опыт</h3><p>Решения специалистов превращаются в материалы, которыми сможет пользоваться вся команда Service Desk</p></article>
       </div>
     </div>
   </section>
@@ -326,21 +335,21 @@ body{overflow-wrap:break-word}
     <div class="wrap sofia-grid">
       <div>
         <div class="section-kicker">BPMSoft 2.0 · AI-driven low-code</div>
-        <h2>Это только один из сценариев применения ИИ в ITSM с BPMSoft 2.0.</h2>
-        <p class="section-lead">Платформа работает по принципу AI-driven low-code: чтобы создать или изменить ITSM-процесс, настроить инструмент для ИТ-службы или получить аналитику, достаточно описать задачу в чате. Вы можете использовать ИИ в закрытом контуре компании и при необходимости подключать внешние LLM-модели.</p>
+        <h2>Это только один из сценариев применения ИИ в ITSM с BPMSoft 2.0</h2>
+        <p class="section-lead">Платформа работает по принципу AI-driven low-code: чтобы создать или изменить ITSM-процесс, настроить инструмент для ИТ-службы или получить аналитику, достаточно описать задачу в чате. Вы можете использовать ИИ в закрытом контуре компании и при необходимости подключать внешние LLM-модели</p>
         <h3 class="capability-intro">Вы можете:</h3>
         <div class="capability-grid">
-          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></div><div><h3>Создавать статьи для базы знаний</h3><p>ИИ находит похожие обращения и готовит по ним черновики статей.</p></div></article>
-          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></div><div><h3>Настраивать ITSM-процессы с помощью вайб-кодинга</h3><p>Опишите задачу в чате, а ИИ поможет создать формы, карточки, правила и маршруты согласования для управления инцидентами, проблемами и изменениями.</p></div></article>
-          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></div><div><h3>Получать аналитику по запросу в чате</h3><p>Спросите, сколько инцидентов было за месяц, какие проблемы повторяются чаще или как распределена нагрузка между специалистами. ИИ-ассистент подготовит ответ по данным системы.</p></div></article>
-          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM12 6V2M9 11v2M15 11v2M9 16h6"/></svg></div><div><h3>Создавать своих ИИ-агентов</h3><p>Используйте готовых агентов или настройте собственных под задачи компании.</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v14H9l-5 4zM8 8h8M8 12h5"/></svg></div><div><h3>Создавать статьи для базы знаний</h3><p>ИИ находит похожие обращения и готовит по ним черновики статей</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg></div><div><h3>Настраивать ITSM-процессы с помощью вайб-кодинга</h3><p>Опишите задачу в чате, а ИИ поможет создать формы, карточки, правила и маршруты согласования для управления инцидентами, проблемами и изменениями</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg></div><div><h3>Получать аналитику по запросу в чате</h3><p>Спросите, сколько инцидентов было за месяц, какие проблемы повторяются чаще или как распределена нагрузка между специалистами. ИИ-ассистент подготовит ответ по данным системы</p></div></article>
+          <article class="capability"><div class="capability-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM12 6V2M9 11v2M15 11v2M9 16h6"/></svg></div><div><h3>Создавать своих ИИ-агентов</h3><p>Используйте готовых агентов или настройте собственных под задачи компании</p></div></article>
         </div>
       </div>
       <div class="lead-card">
         <h3>Посмотрите, что ещё можно автоматизировать с помощью BPMSoft 2.0</h3>
-        <p>Оставьте заявку. Покажем возможности платформы на примере задач вашей ИТ-службы.</p>
+        <p>Оставьте заявку. Покажем возможности платформы на примере задач вашей ИТ-службы</p>
         <h4 class="form-section-label">Форма заявки:</h4>
-        <form id="leadForm"><p class="warning">Отправка заявок пока не подключена.</p>
+        <form id="leadForm"><p class="warning">Отправка заявок пока не подключена</p>
           <div class="form-grid">
             <div class="form-field"><label for="name">Имя *</label><input id="name" name="name" required placeholder="Как к вам обращаться" /></div>
             <div class="form-field"><label for="company">Компания *</label><input id="company" name="company" required placeholder="Название компании" /></div>
